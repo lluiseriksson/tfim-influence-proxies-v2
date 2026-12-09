@@ -1,0 +1,608 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=1.1in,right=0.95in,top=0.95in,bottom=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calV}{\mathcal{V}}
+\newcommand{\bbC}{\mathbb{C}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbZ}{\mathbb{Z}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\ip}[2]{\left\langle #1, #2 \right\rangle}
+
+\title{\textbf{Operational Influence Proxies in the Transverse-Field Ising Chain:}\\
+\large Exact Covariance Reduction, One-Octave Identifiability Limits, and $\bbZ_2$-Resolved Davies $\omega = 0$ Witness Envelopes}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 2026 \quad (AIRR.SCIENCE Record \texttt{ARR-2026-483TABVBKH939V3Q}, Version 2)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, formally verified revision (Version~2) of \texttt{ARR-2026-483TABVBKH939V3Q}, resolving every mathematical, reproducibility, and figure-consistency defect identified in Version~1 for operational spatial-influence detection in the open transverse-field Ising chain (TFIM).
+First, retiring Version~1's unpreserved TEBD/MCWF trajectory figures and duplicated plots, we prove an \emph{Exact Majorana Covariance Closure Theorem} (Theorem~\ref{thm:cov-closure}) for the open TFIM $H = -J \sum_{i=1}^{N-1} X_i X_{i+1} - h \sum_{i=1}^N Z_i$: bulk local dephasing $L_k = \sqrt{\gamma}\,Z_k$ at any site $k$ closes strictly linearly on the $2N \times 2N$ two-point Majorana covariance matrix $M(t)$ despite generating non-Gaussian states, while boundary amplitude damping $L_1 = \sqrt{\gamma}\,\sigma_1^-$ closes via an exact inhomogeneous Lyapunov ODE; moreover, $\bbZ_2$ parity covariance ($P = \prod_i Z_i$) reduces the one-site trace-distance proxy to $D_{\mathrm{tr}}(t;\epsilon) = \frac{1}{2}|M_{2S-1,2S}^{\mathrm{noisy}}(t) - M_{2S-1,2S}^{\mathrm{uni}}(t)|$ identically.
+Cross-checked to $< 5 \times 10^{-15}$ against full $2^4 \times 2^4$ GKLS evolution at $N=4$, this yields deterministic, parameter-complete dynamics at $N=80$ (bulk dephasing, $k=40$) and $N=24$ (boundary amplitude damping, $k=1$) exhibiting ballistic fronts and open-boundary reflection upticks.
+
+Second, we establish an exact finite-sample identifiability theory for comparing $M_{\mathrm{exp}}(\epsilon) = A e^{-a\epsilon}$ against $M_{\mathrm{floor}}(\epsilon) = D_0 + A e^{-a\epsilon}$: we prove the closed-form AICc penalty wall $\Delta_{\mathrm{AICc}}^{\mathrm{pen}}(n) = \frac{2n(n-1)}{(n-4)(n-3)}$ (equaling $20$ at $n=5$; Theorem~\ref{thm:aicc}), an exact fourth-power curvature-span scaling law $\Delta\chi^2 \simeq \frac{7}{32}(D_0/\sigma)^2 p^2 (a_0\Delta)^4$ on five uniform points alongside a minimax constant-vs-exponential error bound $D_0 \tanh(a_{\min}\Delta)$ (Theorem~\ref{thm:curvature}), and a universal monotone-model misspecification floor $\chi^2_{\min} \ge (y_j - y_i)^2/(\sigma_i^2 + \sigma_j^2)$ whenever $y_j > y_i$ for $\epsilon_j > \epsilon_i$ (Theorem~\ref{thm:misspec}).
+Matched synthetic-injection simulations confirm that detectability is governed by the dimensionless decay span $a_0\Delta$ rather than octave ratio alone, and demonstrate how an unflagged boundary-reflection uptick ($N=80$, $\alpha=1.1, \tau=3.0$) yields a spurious $\Delta\mathrm{BIC} = -6.82$ while $\chi^2/\mathrm{dof} = 17.67$ and the pair bound $34.18$ immediately expose monotone misspecification.
+
+Third, we replace Version~1's undefined $\kappa(\epsilon)$ and flawed maximum-to-Gr\"onwall argument with a complete finite-dimensional Davies $\omega = 0$ witness theory: we explicitly distinguish the maximal instantaneous rate $\kappa_{\sup}(\epsilon) \ge \frac{\gamma(0)}{2} R_{\mathrm{opt}}(\epsilon)$ from the minimal rate $\kappa_{\inf}(\epsilon) \ge \frac{\gamma(0)}{2} R_{\inf}(\epsilon)$, refute the maximum-to-Gr\"onwall and non-invariant-subspace claims via two exact rational counterexamples (Theorem~\ref{thm:gronwall}), prove exact $\bbZ_2$ parity-block decoupling of the Pauli-block eigenproblem and exact $S(0)=0$ vanishing for $\bbZ_2$-odd couplings $S \in \{X_{j_0}, Y_{j_0}\}$ (explaining Version~1's $\sim 10^{-29}$ as floating-point roundoff), regenerate Version~1's declared $N=10$ benchmark from scratch ($[1.789, 5.721] \times 10^{-3}$ for $L=1$, $[4.309, 6.821] \times 10^{-3}$ for $L=2$) with a matching figure, and prove a \emph{Parity-Split Thermodynamic Dilution Theorem} (Theorem~\ref{thm:dilution}): for a single localized coupling $S = Z_{j_0}$, $R(Z_k; N, \beta) \le 16 \alpha_{\max}(j_0)^2 = O(N^{-2})$ uniformly for all $\beta \ge 0$, whereas at $\beta=0$ arbitrary Pauli blocks obey $R_{\mathrm{opt}}^{(1)}(\epsilon; N, 0) \le 4\|Z_{j_0}(0)\|_{2,I/d}^2 \le 4\alpha_{\max}(j_0) = O(N^{-1})$, corroborated by parity-blocked ED ($N \in \{4,6,8,10\}$) and BdG scaling up to $N=80$.
+All 34 algebraic, matrix, identifiability, counterexample, and dilution theorems are machine-checked in standalone zero-Mathlib Lean~4.36.0 (\texttt{-DwarningAsError=true}, 0 \texttt{sorry}, 0 \texttt{native\_decide}, axioms strictly within \texttt{[propext, Quot.sound]}), cross-checked by an AST-audited zero-float Python/SymPy suite (5 suites, 7/7 \texttt{pytest -W error}), and archived at \url{https://github.com/lluiseriksson/tfim-influence-proxies-v2} (release \texttt{v1.0.0}).
+\end{abstract}
+
+\section{Introduction and Summary of Version~2 Revisions}
+\label{sec:intro}
+
+Locality bounds in quantum lattice models constrain how rapidly and how strongly localized perturbations or dissipative channels can alter reduced states at distant probe sites~\cite{LiebRobinson1972}.
+In numerical studies of open spin chains, spatial influence is frequently probed through operational reduced-state proxies---such as one-site trace distances between a noisy evolution and a clean unitary reference---and summarized by fitting parametric decay laws (pure exponential vs.\ exponential-plus-offset) across a finite set of separations $\epsilon$.
+A recurring diagnostic question is whether localized Markovian dissipation produces an identifiable nonzero asymptotic offset (a ``floor''), or whether apparent floors and null-floor verdicts reflect finite-sample statistical collinearity, coherent finite-size reflections, or structural differences between local-Lindblad and secular Davies dynamics~\cite{Davies1974,Spohn1978,BreuerPetruccione2002}.
+
+Version~1 of this record (\url{https://airr.science/papers/ARR-2026-483TABVBKH939V3Q/}) paired a TEBD/MCWF numerical scan of the transverse-field Ising model (TFIM) with a finite-size Davies $\omega=0$ commutator witness test, introducing a synthetic floor-injection check and an $S=X$ null check.
+However, critical audits of Version~1 identified six substantive defects:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Non-reproducible TFIM surrogate (Version~1 Secs.~2--3):} Hamiltonian couplings $(J,h)$, dissipation rate $\gamma$, initial state $\rho_0$, probe/noise geometry, window parameters $(\alpha, v, \tau)$, TEBD/MCWF tolerances, WLS decay-rate grid bounds $[a_{\min}, a_{\max}]$, and the conversion of asymmetric $16\text{--}84\%$ bootstrap intervals into single WLS weights $\sigma_i$ were omitted, and no trajectory data or TEBD code shipped.
+  \item \emph{Unreconciled figure errors:} Version~1 Figures~2 and~3 displayed the exact same $N=24$ plot verbatim under two captions, while Version~1 Figure~4 retained obsolete pre-revision ED curves disagreeing with its declared $N=10$ benchmark by factors of $2.4\text{--}5\times$.
+  \item \emph{Monotone misspecification and incomplete power analysis:} BIC/AICc were applied to strictly monotone models on strongly non-monotone curves without reporting $\chi^2/\mathrm{dof}$, and the $N=24$ window ($\epsilon \in \{2,4,6,8,10\}$, octave ratio $R=5$) lacked a matched power test explaining why it differed from or resembled the $N=80$ one-octave window ($\epsilon \in \{16,20,24,28,32\}$, $R=2$).
+  \item \emph{Undefined $\kappa(\epsilon)$ and invalid maximum-to-Gr\"onwall inference (Version~1 Secs.~4.1 \& 4.3):} $\kappa(\epsilon)$ was never formally defined, Davies normalization and $\omega \neq 0$ KMS assumptions were omitted, and maximizing a commutator Rayleigh quotient over a non-invariant local block $\calA_\epsilon$ cannot yield a Gr\"onwall exponential decay envelope.
+  \item \emph{Missing $\bbZ_2$-parity mechanism for $S=X$:} The null value $\kappa_{\min} \sim 10^{-29}$ for $S=X_{j_0}$ was reported numerically without recognizing that exact spin-flip parity $P = \prod_i Z_i$ forces $S(0) = 0$ identically whenever parity sectors are spectrally disjoint, leaving only squared IEEE-754 roundoff.
+  \item \emph{Missing thermodynamic $N$-scaling and self-containment:} Version~1 did not analyze how the $N=10$ Davies witness behaves as $N$ grows, and deferred key Gr\"onwall/interface steps to companion manuscripts.
+\end{enumerate}
+
+Version~2 resolves all six defects in a completely self-contained, machine-checked manuscript.
+We explicitly retire Version~1's unpreserved TEBD/MCWF figures and duplicated/mismatched plots; every number, table, and figure in Version~2 is regenerated deterministically from scratch by the shipped verification suite.
+Within the broader coherence-maintenance series, this paper serves as the self-contained open-TFIM covariance, small-sample identifiability, and bulk-coupling $\omega=0$ witness-envelope study, complementing the boundary evanescent-rate and causal-window analysis of~\cite{ErikssonHeisenbergCut}, the boundary-bath Bogoliubov $1/N$ dilution and strict-secular envelope theory of~\cite{ErikssonStressTestRIP}, the general finite-dimensional KMS--BKM Davies interface lemmas of~\cite{ErikssonDaviesInterface}, the multi-channel RIP-U / $\omega=0$ obstruction and nonlinear two-level bounds of~\cite{ErikssonRIPUOmegaZero}, the scalar entropic Markov interface of~\cite{ErikssonEntropicInterface}, and hardware transport stress tests~\cite{ErikssonBellTransport}.
+All results here stand on their own proofs without borrowing unproved steps from companion records.
+
+\section{Exact Open-TFIM Covariance Reduction and Non-Monotonicity}
+\label{sec:covariance}
+
+\subsection{Declared Model, Channels, and Operational Proxy}
+Consider an open-boundary transverse-field Ising chain of length $N \ge 2$ on $\calH = (\bbC^2)^{\otimes N}$ with Hamiltonian
+\begin{equation}
+  H = -J \sum_{i=1}^{N-1} X_i X_{i+1} - h \sum_{i=1}^{N} Z_i, \qquad J > 0,\; h > 0,
+  \label{eq:tfim-H}
+\end{equation}
+where $X_i, Y_i, Z_i$ are Pauli operators on site $i \in \{1,\dots,N\}$ ($Z_i |0\rangle = +|0\rangle$, $Z_i |1\rangle = -|1\rangle$).
+The chain carries the global $\bbZ_2$ spin-flip parity involution
+\begin{equation}
+  P := \prod_{i=1}^{N} Z_i, \qquad P^\dagger = P, \quad P^2 = I, \quad [H, P] = 0.
+  \label{eq:parity}
+\end{equation}
+We evolve an initial state $\rho_0$ under the GKLS master equation
+\begin{equation}
+  \frac{d\rho}{dt} = \calL(\rho) := -i[H, \rho] + \gamma\,\calD_L(\rho), \qquad
+  \calD_L(\rho) := L \rho L^\dagger - \frac{1}{2}\{L^\dagger L, \rho\},
+  \label{eq:gkls}
+\end{equation}
+with $\gamma \ge 0$ and either:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Bulk local dephasing} at any site $k \in \{1,\dots,N\}$: $L = Z_k$ (Hermitian, $Z_k^2 = I$, parity-even: $P Z_k P = +Z_k$); or
+  \item \emph{Boundary amplitude damping} at $k = 1$: $L = \sigma_1^- := \frac{1}{2}(X_1 - i Y_1)$ (mapping $|0\rangle \mapsto |1\rangle$ on site~$1$, parity-odd: $P \sigma_1^- P = -\sigma_1^-$).
+\end{itemize}
+For a probe site $S \in \{1,\dots,N\}$ at separation $\epsilon := |S - k|$ from the noise site $k$, let $\rho_S^{\mathrm{noisy}}(t) := \Tr_{\setminus S}[\rho(t)]$ and $\rho_S^{\mathrm{uni}}(t) := \Tr_{\setminus S}[e^{-iHt}\rho_0 e^{iHt}]$.
+The instantaneous one-site trace-distance influence proxy is
+\begin{equation}
+  D_{\mathrm{tr}}(t; \epsilon) := \frac{1}{2}\norm{\rho_S^{\mathrm{noisy}}(t) - \rho_S^{\mathrm{uni}}(t)}_1,
+  \label{eq:dtr}
+\end{equation}
+and for a time window $W(\epsilon) = [t_0(\epsilon), t_1(\epsilon)]$ we compute windowed aggregates $D_{\mathrm{tr}}^{A}(\epsilon)$ for $A \in \{\max, \mathrm{mean}, \mathrm{rms}\}$ over a declared uniform time grid.
+
+\subsection{Exact Majorana Covariance Closure}
+Define the $2N$ Hermitian Jordan--Wigner Majorana operators~\cite{LiebSchultzMattis1961}
+\begin{equation}
+  w_{2j-1} := \left(\prod_{m=1}^{j-1} Z_m\right) X_j, \qquad
+  w_{2j} := \left(\prod_{m=1}^{j-1} Z_m\right) Y_j \qquad (j=1,\dots,N),
+  \label{eq:majoranas}
+\end{equation}
+which obey the Clifford anticommutation relations $\{w_a, w_b\} = 2\delta_{ab} I$ and yield
+\begin{equation}
+  Z_j = -i w_{2j-1} w_{2j} \quad (1 \le j \le N), \qquad
+  X_j X_{j+1} = -i w_{2j} w_{2j+1} \quad (1 \le j \le N-1).
+  \label{eq:tfim-maj}
+\end{equation}
+Define the real skew-symmetric $2N \times 2N$ two-point Majorana covariance matrix
+\begin{equation}
+  M_{ab}(t) := \frac{i}{2}\Tr\!\bigl(\rho(t)\,[w_a, w_b]\bigr) = i\Tr\!\bigl(\rho(t)\,w_a w_b\bigr) \quad (a \neq b), \qquad M_{aa}(t) := 0,
+  \label{eq:cov-def}
+\end{equation}
+so that $\langle Z_j(t)\rangle = -M_{2j-1,2j}(t)$.
+Let $A \in \bbR^{2N\times 2N}$ be the real skew-symmetric tridiagonal single-particle generator with nonzero entries $A_{2j-1,2j} = -A_{2j,2j-1} = 2h$ ($1 \le j \le N$) and $A_{2j,2j+1} = -A_{2j+1,2j} = 2J$ ($1 \le j \le N-1$), let $P_k := e_{2k-1}e_{2k-1}^T + e_{2k}e_{2k}^T$ be the rank-$2$ projector onto site $k$, let $Q_k := I_{2N} - P_k$, and let $J_1 := e_1 e_2^T - e_2 e_1^T$.
+
+\begin{theorem}[Exact Majorana Covariance Closure and $\bbZ_2$ Trace-Distance Reduction]
+\label{thm:cov-closure}
+Let $\rho(t)$ evolve under \eqref{eq:tfim-H}--\eqref{eq:gkls} from any initial state $\rho_0$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+  \item \textbf{Bulk local dephasing ($L = Z_k$, any $k \in \{1,\dots,N\}$):} Although $Z_k = -i w_{2k-1} w_{2k}$ is quadratic in Majorana operators (so $\rho(t)$ is generically non-Gaussian), the adjoint dissipator closes strictly linearly on all quadratic products $w_a w_b$~\cite{Eisler2011}:
+  \begin{equation}
+    \calD_{Z_k}^\dagger(w_a w_b) = Z_k w_a w_b Z_k - w_a w_b = -2\,\mathbf{1}_{s_k(a) \neq s_k(b)}\,w_a w_b,
+    \label{eq:deph-closure}
+  \end{equation}
+  where $s_k(a) := \mathbf{1}_{a \in \{2k-1, 2k\}}$. Consequently, $M(t)$ satisfies the exact closed $2N \times 2N$ skew-symmetry-preserving ODE
+  \begin{equation}
+    \frac{dM}{dt} = [A, M] - 2\gamma\bigl(P_k M Q_k + Q_k M P_k\bigr).
+    \label{eq:ode-deph}
+  \end{equation}
+  \item \textbf{Boundary amplitude damping ($L = \sigma_1^-$, $k=1$):} Since $\sigma_1^- = \frac{1}{2}(w_1 - i w_2)$ is linear in Majorana operators (carrying no Jordan--Wigner string), the Lindbladian is quasifree~\cite{Prosen2008} and $M(t)$ satisfies the exact closed skew-symmetry-preserving inhomogeneous Lyapunov ODE
+  \begin{equation}
+    \frac{dM}{dt} = X M + M X^T + \gamma J_1, \qquad X := A - \frac{\gamma}{2} P_1.
+    \label{eq:ode-ad}
+  \end{equation}
+  \item \textbf{Exact parity-even one-site trace-distance identity:} For any jump operator $L$ with $P L P = \pm L$ (covering both $Z_k$ and $\sigma_1^-$), $P \calD_L(\rho) P = \calD_L(P\rho P)$. Hence if $\rho_0$ is $\bbZ_2$-even ($P\rho_0 P = \rho_0$), then $P\rho(t)P = \rho(t)$ for all $t \ge 0$, forcing $\langle X_S(t)\rangle = \langle Y_S(t)\rangle = 0$ at every probe site $S$ and yielding the exact identity
+  \begin{equation}
+    D_{\mathrm{tr}}(t; \epsilon) = \frac{1}{2}\abs{\langle Z_S(t)\rangle_{\mathrm{noisy}} - \langle Z_S(t)\rangle_{\mathrm{uni}}}
+    = \frac{1}{2}\abs{M_{2S-1,2S}^{\mathrm{noisy}}(t) - M_{2S-1,2S}^{\mathrm{uni}}(t)}.
+    \label{eq:dtr-exact}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For any $a \in \{1,\dots,2N\}$, $w_a$ anticommutes with $Z_k = -i w_{2k-1} w_{2k}$ if $a \in \{2k-1,2k\}$ ($s_k(a)=1$) and commutes with $Z_k$ otherwise ($s_k(a)=0$). Thus $Z_k w_a Z_k = (-1)^{s_k(a)} w_a$. Using $Z_k^2 = I$,
+\[
+  Z_k (w_a w_b) Z_k - w_a w_b = \bigl((-1)^{s_k(a) + s_k(b)} - 1\bigr) w_a w_b = -2\,\mathbf{1}_{s_k(a) \neq s_k(b)}\, w_a w_b.
+\]
+For the Hamiltonian part, $H = i h \sum_{j=1}^N w_{2j-1} w_{2j} + i J \sum_{j=1}^{N-1} w_{2j} w_{2j+1}$. Using $[w_p w_q, w_a] = 2(\delta_{qa} w_p - \delta_{pa} w_q)$ ($p \neq q$) gives $i[H, w_a] = \sum_b A_{ab} w_b$, whence $i[H, i w_a w_b] = \sum_c (A_{ac} i w_c w_b + A_{bc} i w_a w_c) = \sum_c (A_{ac} i w_c w_b - i w_a w_c A_{cb})$, yielding $\frac{d}{dt} M_{ab}\big|_{\mathrm{uni}} = [A, M]_{ab}$. Combining with \eqref{eq:deph-closure} produces \eqref{eq:ode-deph}, since $(P_k M Q_k + Q_k M P_k)_{ab} = \mathbf{1}_{s_k(a) \neq s_k(b)} M_{ab}$. Skew-symmetry of the right-hand side follows from $(A M - M A)^T = M^T A^T - A^T M^T = M A - A M = -(A M - M A)$ and $(P_k M Q_k)^T = Q_k M^T P_k = -Q_k M P_k$.
+
+(ii) For $L = \sigma_1^- = \frac{1}{2}(w_1 - i w_2)$, we have $L^\dagger = \frac{1}{2}(w_1 + i w_2)$ and $L^\dagger L = \frac{1}{2}(I + Z_1) = \frac{1}{2}(I - i w_1 w_2)$. Direct Clifford algebra on $i w_a w_b$ ($a \neq b$) gives:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item If $a, b \ge 3$, both $w_a, w_b$ anticommute with $w_1, w_2$, so $w_a w_b$ commutes with $L, L^\dagger$ and $\calD_{\sigma_1^-}^\dagger(i w_a w_b) = 0$.
+  \item If $a \in \{1,2\}$ and $b \ge 3$, $L^\dagger w_a L = 0$ (since $(w_1 + i w_2) w_1 (w_1 - i w_2) = (w_1 + i w_2)(I + i w_1 w_2) = 0$ and similarly for $w_2$), while $L^\dagger L$ commutes with $w_b$ and $\{L^\dagger L, w_a\} = w_a$, leaving $\calD_{\sigma_1^-}^\dagger(i w_a w_b) = -\frac{1}{2} i w_a w_b$.
+  \item For $(a,b) = (1,2)$, $i w_1 w_2 = -Z_1$, and $\calD_{\sigma_1^-}^\dagger(-Z_1) = -\bigl(\sigma_1^+ Z_1 \sigma_1^- - \frac{1}{2}\{\sigma_1^+ \sigma_1^-, Z_1\}\bigr) = -\bigl(-\sigma_1^+ \sigma_1^- - \sigma_1^+ \sigma_1^-\bigr) = 2\sigma_1^+ \sigma_1^- = I + Z_1 = -(-Z_1) + I$, giving $-\gamma M_{12} + \gamma$ (and $+\gamma M_{21} - \gamma$ for $(2,1)$).
+\end{itemize}
+Assembling all cases gives $\frac{dM}{dt} = [A, M] - \frac{\gamma}{2}(P_1 M + M P_1) + \gamma J_1 = (A - \frac{\gamma}{2}P_1)M + M(A - \frac{\gamma}{2}P_1)^T + \gamma J_1$, which preserves $M^T = -M$ because $(XM)^T = M^T X^T = -M X^T$ and $J_1^T = -J_1$.
+
+(iii) Let $P L P = s L$ with $s \in \{+1, -1\}$. Taking adjoints with $P^\dagger = P$ gives $P L^\dagger P = s L^\dagger$, so $P L^\dagger L P = s^2 L^\dagger L = L^\dagger L$, and
+\[
+  P \calD_L(\rho) P = (P L P)(P \rho P)(P L^\dagger P) - \frac{1}{2}\{P L^\dagger L P, P \rho P\} = s^2 L (P\rho P) L^\dagger - \frac{1}{2}\{L^\dagger L, P \rho P\} = \calD_L(P\rho P).
+\]
+Since $[H, P] = 0$, the full generator commutes with $\operatorname{Ad}_P$, so $P\rho_0 P = \rho_0$ implies $P\rho(t)P = \rho(t)$ for all $t \ge 0$. Because $P X_S P = -X_S$ and $P Y_S P = -Y_S$, cyclicity of trace yields $\Tr(\rho(t) X_S) = \Tr(P\rho(t)P X_S) = -\Tr(\rho(t) X_S) = 0$, and likewise $\langle Y_S(t)\rangle = 0$. Hence $\rho_S(t) = \frac{1}{2}(I + \langle Z_S(t)\rangle Z_S)$ is diagonal in the $Z_S$ eigenbasis, whose trace distance to $\rho_S^{\mathrm{uni}}(t)$ is $\frac{1}{2}\bigl(|\frac{1+z_1}{2} - \frac{1+z_2}{2}| + |\frac{1-z_1}{2} - \frac{1-z_2}{2}|\bigr) = \frac{1}{2}|z_1 - z_2|$.
+\end{proof}
+
+\begin{remark}[Scope Boundary for Bulk Amplitude Damping]
+For amplitude damping at an interior site $k > 1$, $\sigma_k^- = (\prod_{m<k} Z_m)\frac{1}{2}(w_{2k-1} - i w_{2k})$ carries a nonlocal Jordan--Wigner string, so the two-point covariance matrix no longer closes linearly. Theorem~\ref{thm:cov-closure}(ii) applies strictly to boundary amplitude damping ($k = 1$, or $k = N$ by reflection), while Theorem~\ref{thm:cov-closure}(i) applies to dephasing at \emph{every} bulk or boundary site $k \in \{1,\dots,N\}$.
+\end{remark}
+
+\subsection{Exact $N=4$ Full-GKLS Cross-Check and Deterministic $N=80$, $N=24$ Benchmarks}
+Before running large-chain benchmarks, the verification suite (\texttt{scripts/run\_benchmarks\_and\_figures.py}) cross-checks Theorem~\ref{thm:cov-closure} directly against full $2^4 \times 2^4$ vectorized GKLS matrix-exponential evolution at $N=4$, $J=1$, $h=1.05$, $\gamma=0.5$, $\rho_0 = |0\rangle^{\otimes 4}$ ($Z_j = +1$), $t = 1.3$.
+The maximum absolute discrepancy across all $64$ entries of $M(t)$ is $4.77 \times 10^{-15}$ (unitary), $8.33 \times 10^{-16}$ (bulk dephasing at site $2$), and $1.39 \times 10^{-15}$ (boundary amplitude damping at site $1$), while the one-site trace-distance identity \eqref{eq:dtr-exact} matches exact Bloch-vector norms across all $4$ sites to $1.89 \times 10^{-15}$.
+
+We now declare and evaluate exact, deterministic open-TFIM benchmarks replacing Version~1's unpreserved TEBD/MCWF runs:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Common Hamiltonian and state:} $J = 1.0$, $h = 1.05$ (paramagnetic side, exact Jordan--Wigner quasiparticle maximum group velocity $v_{\mathrm{LR}} = 2\min(J,h) = 2.0$), dissipation rate $\gamma = 0.5$, parity-even product initial state $\rho_0 = |0\rangle^{\otimes N}$ ($M_{2j-1,2j}(0) = -1$).
+  \item \textbf{Bulk dephasing ($N = 80$, $k = 40$ [0-indexed $39$]):} Fourth-order Runge--Kutta integration of \eqref{eq:ode-deph} to $t_{\max} = 26.0$ with step $\Delta t = 0.025$ (verified converged against $\Delta t = 0.01$ to $<10^{-9}$), probing $\epsilon \in \{16, 20, 24, 28, 32\}$ ($S = k + \epsilon \in \{56, 60, 64, 68, 72\}$) under two post--light-cone sliding windows $t_0(\epsilon) = \alpha\epsilon/v_{\mathrm{LR}}$, $t_1(\epsilon) = t_0(\epsilon) + \tau$: $(\alpha, \tau) = (1.0, 4.0)$ (pre-reflection) and $(\alpha, \tau) = (1.1, 3.0)$ (where the site $S=72$ lies $8$ sites from the open boundary $N=80$, capturing the incoming reflected front).
+  \item \textbf{Boundary amplitude damping ($N = 24$, $k = 1$ [0-indexed $0$]):} Integration of \eqref{eq:ode-ad} to $t_{\max} = 24.0$ with $\Delta t = 0.02$, probing $\epsilon \in \{2, 4, 6, 8, 10\}$ under both a clean sliding window $(\alpha, \tau) = (1.0, 4.0)$ and a fixed post-reflection window $t \in [12.0, 20.0]$.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_tfim_covariance_nonmonotonicity.pdf}
+  \caption{Exact deterministic Majorana-covariance one-site trace-distance proxies $D_{\mathrm{tr}}^{\max}(\epsilon)$ ($J=1$, $h=1.05$, $\gamma=0.5$, $\rho_0 = |0\rangle^{\otimes N}$), replacing Version~1's unpreserved TEBD/MCWF figures and duplicated plots.
+  \textbf{(a)} Bulk dephasing at $N=80$, $k=40$: the $(\alpha=1.0,\tau=4.0)$ window tracks ballistic attenuation, whereas shifting slightly to $(\alpha=1.1,\tau=3.0)$ captures open-boundary reflections near $S=72$, producing a sharp non-monotone jump at $\epsilon=32$ ($1.640 \times 10^{-2}$ vs.\ $1.068 \times 10^{-2}$ at $\epsilon=28$).
+  \textbf{(b)} Boundary amplitude damping at $N=24$, $k=1$: the clean sliding window decays smoothly across $\epsilon \in [2,10]$, whereas the fixed post-reflection window $t \in [12,20]$ displays coherent finite-size oscillations with an uptick at $\epsilon=10$.}
+  \label{fig:tfim-cov}
+\end{figure}
+
+Figure~\ref{fig:tfim-cov} and Table~\ref{tab:wls} present the exact curves and weighted least-squares (WLS) diagnostics (using a declared $5\%$ relative error bar $\sigma_i = 0.05\,D_{\mathrm{tr}}^{\max}(\epsilon_i)$ matching typical MCWF trajectory-bootstrap precision, and the declared log-spaced decay-rate grid $a \in [10^{-4}, 1.0]$ with $200$ points).
+Two physical mechanisms stand out immediately:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item Even in the clean sliding window at $N=80$ ($\alpha=1.0, \tau=4.0$), ballistic quasiparticle spreading produces an algebraic/oscillatory profile rather than a pure exponential, yielding $\chi^2_{\mathrm{exp}} = 13.88$ ($\chi^2/\mathrm{dof} = 4.63$) and zero $\chi^2$ improvement from adding a constant offset ($\Delta\mathrm{BIC} = 1.61$, $\Delta\mathrm{AICc} = 20.00$).
+  \item In the reflection-contaminated sliding window at $N=80$ ($\alpha=1.1, \tau=3.0$), $D_{\mathrm{tr}}^{\max}(\epsilon)$ jumps upward from $1.068 \times 10^{-2}$ at $\epsilon = 28$ to $1.640 \times 10^{-2}$ at $\epsilon = 32$. Fitting strictly monotone models produces a \emph{spurious} BIC preference for the floor model ($\Delta\mathrm{BIC} = -6.82$) solely because a constant offset absorbs part of the upward boundary-reflection spike, whereas inspecting $\chi^2_{\mathrm{floor}}/\mathrm{dof} = 17.67$ and Theorem~\ref{thm:misspec}'s pair misspecification floor ($34.18$) immediately diagnoses monotone-model failure.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Exact Majorana-covariance $D_{\mathrm{tr}}^{\max}(\epsilon)$ values ($J=1, h=1.05, \gamma=0.5, \rho_0=|0\rangle^{\otimes N}$) and WLS model-selection diagnostics ($n=5$, $\sigma_i = 0.05\,y_i$, $a \in [10^{-4}, 1.0]$, $200$ log-spaced points). Reporting $\chi^2/\mathrm{dof}$ and Theorem~\ref{thm:misspec}'s pair lower bound prevents confusing non-monotone reflection artifacts with genuine floors.}
+\label{tab:wls}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Regime \& Window & $\chi^2_{\mathrm{exp}}$ & $\chi^2_{\mathrm{exp}}/\mathrm{dof}$ & $\chi^2_{\mathrm{floor}}$ & $\chi^2_{\mathrm{floor}}/\mathrm{dof}$ & $\Delta\mathrm{BIC}$ & $\Delta\mathrm{AICc}$ & Pair LB (Thm.~\ref{thm:misspec}) \\
+\midrule
+$N=80$ deph., $(\alpha=1.0,\tau=4.0)$ & $13.88$ & $4.63$ & $13.88$ & $6.94$ & $+1.61$ & $+20.00$ & $0.00$ \\
+$N=80$ deph., $(\alpha=1.1,\tau=3.0)$ & $43.77$ & $14.59$ & $35.34$ & $17.67$ & $-6.82$ & $+11.57$ & $34.18$ \\
+$N=24$ amp.\ damp., $(\alpha=1.0,\tau=4.0)$ & $0.41$ & $0.14$ & $0.13$ & $0.06$ & $+1.32$ & $+19.71$ & $0.00$ \\
+$N=24$ amp.\ damp., fixed $[12,20]$ & $0.95$ & $0.32$ & $0.82$ & $0.41$ & $+1.48$ & $+19.87$ & $0.02$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Small-Sample Model Selection, Curvature-Span Collinearity, and Misspecification}
+\label{sec:identifiability}
+
+We now formalize the exact statistical and approximation-theoretic limits governing WLS discrimination between the two-parameter exponential model $M_{\mathrm{exp}}(\epsilon) = A e^{-a\epsilon}$ ($k_1 = 2$, $A \ge 0$, $a \in [a_{\min}, a_{\max}]$) and the three-parameter floor model $M_{\mathrm{floor}}(\epsilon) = D_0 + A e^{-a\epsilon}$ ($k_2 = 3$, $D_0, A \ge 0$, $a \in [a_{\min}, a_{\max}]$) on $n \ge 5$ observations $\{(\epsilon_i, y_i, \sigma_i)\}_{i=1}^n$ with weights $w_i = \sigma_i^{-2}$.
+Whenever uncertainties come from trajectory bootstrap quantiles $[q_{16,i}, q_{84,i}]$, we fix the symmetric WLS standard error convention $\sigma_i := \frac{1}{2}(q_{84,i} - q_{16,i})$ so weights are uniquely defined.
+
+\begin{theorem}[Exact Small-Sample AICc Penalty Wall]
+\label{thm:aicc}
+Under $\mathrm{BIC}_k = \chi^2_k + k \ln n$ and $\mathrm{AICc}_k = \chi^2_k + 2k + \frac{2k(k+1)}{n - k - 1}$~\cite{HurvichTsai1989,BurnhamAnderson2002}, the penalty gaps between $M_{\mathrm{floor}}$ ($k_2 = 3$) and $M_{\mathrm{exp}}$ ($k_1 = 2$) for every integer $n \ge 5$ are
+\begin{equation}
+  \Delta_{\mathrm{BIC}}^{\mathrm{pen}}(n) = \ln n, \qquad
+  \Delta_{\mathrm{AICc}}^{\mathrm{pen}}(n) = 2 + \frac{24}{n-4} - \frac{12}{n-3} = \frac{2n(n-1)}{(n-4)(n-3)}.
+  \label{eq:aicc-closed}
+\end{equation}
+In particular, $\Delta_{\mathrm{AICc}}^{\mathrm{pen}}(5) = 20$, $\Delta_{\mathrm{AICc}}^{\mathrm{pen}}(6) = 10$, $\Delta_{\mathrm{AICc}}^{\mathrm{pen}}(8) = \frac{28}{5} = 5.6$, and $\Delta_{\mathrm{AICc}}^{\mathrm{pen}}(12) = \frac{11}{3} \approx 3.67$; moreover, $\Delta_{\mathrm{AICc}}^{\mathrm{pen}}(n)$ is strictly decreasing in $n \ge 5$ and strictly exceeds $2$ for all $n \ge 5$.
+\end{theorem}
+
+\begin{proof}
+Combining fractions over the common positive denominator $(n-4)(n-3)$ yields
+\[
+  2(n-4)(n-3) + 24(n-3) - 12(n-4) = (2n^2 - 14n + 24) + (24n - 72) - (12n - 48) = 2n^2 - 2n = 2n(n-1).
+\]
+For $n \ge 5$, $(n-4)(n-3) = n^2 - 7n + 12 < n^2 - n$, so $\Delta_{\mathrm{AICc}}^{\mathrm{pen}}(n) > 2$. Finally,
+\[
+  \Delta_{\mathrm{AICc}}^{\mathrm{pen}}(n+1) - \Delta_{\mathrm{AICc}}^{\mathrm{pen}}(n)
+  = \frac{2n\bigl[(n+1)(n-4) - (n-1)(n-2)\bigr]}{(n-4)(n-3)(n-2)}
+  = \frac{-12n}{(n-4)(n-3)(n-2)} < 0. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Minimax Constant-vs-Exponential Approximation and $(a_0\Delta)^4$ Curvature-Span Scaling]
+\label{thm:curvature}
+Let $\epsilon_1 < \dots < \epsilon_n$ lie in a window $[\bar{\epsilon} - \Delta, \bar{\epsilon} + \Delta]$ with midpoint $\bar{\epsilon} = \frac{1}{2}(\epsilon_1 + \epsilon_n)$ and half-width $\Delta = \frac{1}{2}(\epsilon_n - \epsilon_1) > 0$, with uniform uncertainty $\sigma > 0$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+  \item \textbf{Pure constant floor against grid cutoff $a \ge a_{\min} > 0$:} For $y_i \equiv D_0 > 0$, setting $u := e^{a_{\min}\Delta} > 1$ and $A^* := \frac{2 D_0 e^{a_{\min}\bar{\epsilon}}}{u + u^{-1}} = D_0 e^{a_{\min}\bar{\epsilon}} \operatorname{sech}(a_{\min}\Delta)$ achieves exact minimax uniform error
+  \begin{equation}
+    \max_{\epsilon \in [\bar{\epsilon}-\Delta,\bar{\epsilon}+\Delta]} \abs{A^* e^{-a_{\min}\epsilon} - D_0}
+    = D_0 \frac{u - u^{-1}}{u + u^{-1}} = D_0 \tanh(a_{\min}\Delta) < D_0\, a_{\min}\Delta,
+    \label{eq:minimax}
+  \end{equation}
+  yielding the exact noiseless separation upper bound $\Delta\chi^2_{\mathrm{const}}(D_0; a_{\min}) \le n\,(D_0/\sigma)^2 \tanh^2(a_{\min}\Delta)$ (which vanishes identically as $a_{\min} \to 0^+$).
+  \item \textbf{Floor-plus-exponential log-curvature ceiling:} For $y(\epsilon) = D_0 + A_0 e^{-a_0 \epsilon}$ ($D_0, A_0, a_0 > 0$),
+  \begin{equation}
+    \frac{d^2}{d\epsilon^2}\ln y(\epsilon) = a_0^2\,p(\epsilon)\bigl(1 - p(\epsilon)\bigr) \le \frac{a_0^2}{4}, \qquad
+    p(\epsilon) := \frac{A_0 e^{-a_0 \epsilon}}{D_0 + A_0 e^{-a_0 \epsilon}} \in (0,1),
+    \label{eq:log-curv}
+  \end{equation}
+  with equality if and only if $p(\epsilon) = 1/2$ (i.e., $D_0 = A_0 e^{-a_0\epsilon}$).
+  \item \textbf{Five-point fourth-power curvature-span law:} On five equally spaced points $\epsilon_i = \bar{\epsilon} + m_i h$ ($m_i \in \{-2,-1,0,1,2\}$, $\Delta = 2h$), let $p := p(\bar{\epsilon})$ and $y(\bar{\epsilon}) = D_0/(1-p)$. Matching $y(\bar{\epsilon})$ and $y'(\bar{\epsilon})$ by the tangent exponential $y_{\mathrm{tan}}(\epsilon) = y(\bar{\epsilon}) e^{-p a_0(\epsilon - \bar{\epsilon})}$ leaves the exact leading quadratic residual
+  \[
+    y(\epsilon) - y_{\mathrm{tan}}(\epsilon) = \frac{1}{2}\,y(\bar{\epsilon})\,p(1-p)\,a_0^2(\epsilon - \bar{\epsilon})^2 + O\bigl((a_0\Delta)^3\bigr)
+    = \frac{1}{2}\,D_0\,p\,a_0^2(\epsilon - \bar{\epsilon})^2 + O\bigl((a_0\Delta)^3\bigr).
+  \]
+  Projecting $(m_i^2)$ orthogonally onto the complement of $\operatorname{span}\{1, m_i\}$ leaves $m_i^2 - 2 = (2,-1,-2,-1,2)$ with squared norm $V_2 = \sum_{i=1}^5 (m_i^2 - 2)^2 = 14$, giving the leading noiseless WLS separation
+  \begin{equation}
+    \Delta\chi^2_{\mathrm{lead}} = \frac{V_2}{4}\left(\frac{D_0}{\sigma}\right)^2 p^2 (a_0 h)^4
+    = \frac{7}{32}\left(\frac{D_0}{\sigma}\right)^2 p^2 (a_0 \Delta)^4.
+    \label{eq:fourth-power}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $e^{-a_{\min}(\epsilon-\bar{\epsilon})}$ is strictly decreasing on $[\bar{\epsilon}-\Delta, \bar{\epsilon}+\Delta]$ with endpoint values $u$ and $u^{-1}$, the maximum of $|A^* e^{-a_{\min}\epsilon} - D_0|$ occurs at the endpoints, where
+\[
+  \frac{A^* e^{-a_{\min}(\bar{\epsilon}-\Delta)} - D_0}{D_0} = \frac{2u}{u+u^{-1}} - 1 = \frac{u - u^{-1}}{u + u^{-1}}, \qquad
+  \frac{D_0 - A^* e^{-a_{\min}(\bar{\epsilon}+\Delta)}}{D_0} = 1 - \frac{2u^{-1}}{u+u^{-1}} = \frac{u - u^{-1}}{u + u^{-1}}.
+\]
+Summing the $n$ squared residuals divided by $\sigma^2$ yields $\Delta\chi^2_{\mathrm{const}} \le n (D_0/\sigma)^2 \tanh^2(a_{\min}\Delta)$.
+
+(ii) Differentiating $\ln y(\epsilon)$ gives $(\ln y)' = -a_0 p(\epsilon)$ and $p'(\epsilon) = -a_0 p(\epsilon)(1-p(\epsilon))$, whence $(\ln y)'' = a_0^2 p(\epsilon)(1-p(\epsilon))$. The identity $\frac{1}{4} - p(1-p) = (p - \frac{1}{2})^2 \ge 0$ establishes the upper bound and its unique equality condition $p = 1/2$.
+
+(iii) Expanding $y(\bar{\epsilon}+x) = y(\bar{\epsilon})\bigl[(1-p) + p(1 - a_0 x + \frac{1}{2} a_0^2 x^2 + O(x^3))\bigr]$ and $y_{\mathrm{tan}}(\bar{\epsilon}+x) = y(\bar{\epsilon})\bigl[1 - p a_0 x + \frac{1}{2} p^2 a_0^2 x^2 + O(x^3)\bigr]$ cancels the $O(1)$ and $O(x)$ terms and leaves $\frac{1}{2} y(\bar{\epsilon}) p(1-p) a_0^2 x^2 = \frac{1}{2} D_0 p a_0^2 x^2$. Varying $(A, a)$ around the tangent exponential spans the two-dimensional subspace $\operatorname{span}\{1, m_i\}$ at leading order; since $\sum_{i=1}^5 m_i = 0$ and $\frac{1}{5}\sum_{i=1}^5 m_i^2 = 2$, the orthogonal projection of $(m_i^2)$ onto $\operatorname{span}\{1, m_i\}^\perp$ is $(m_i^2 - 2)$ with $\sum_{i=1}^5 (m_i^2 - 2)^2 = 4+1+4+1+4 = 14$. Substituting $h = \Delta/2$ gives $\frac{14}{4} \cdot \frac{1}{16} = \frac{7}{32}$.
+\end{proof}
+
+\begin{theorem}[Exact Monotone-Model Misspecification Floor]
+\label{thm:misspec}
+Let $w_k = \sigma_k^{-2} > 0$ ($k=1,\dots,n$). If a dataset $\{(\epsilon_k, y_k)\}$ is non-monotone at a pair $i \neq j$ with $\epsilon_i < \epsilon_j$ and $y_i < y_j$, then \emph{every} monotone non-increasing model prediction $f_1 \ge \dots \ge f_n$ (including both $M_{\mathrm{exp}}$ and $M_{\mathrm{floor}}$ for all $A, D_0, a \ge 0$) obeys
+\begin{equation}
+  \chi^2(f) := \sum_{k=1}^{n} w_k (y_k - f_k)^2 \;\ge\; \frac{w_i w_j}{w_i + w_j}(y_j - y_i)^2 = \frac{(y_j - y_i)^2}{\sigma_i^2 + \sigma_j^2}.
+  \label{eq:misspec}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Dropping nonnegative terms $k \notin \{i, j\}$ leaves $w_i (y_i - f_i)^2 + w_j (y_j - f_j)^2$. Put $a := f_i - y_i$ and $b := y_j - f_j$. Then $a + b = (y_j - y_i) + (f_i - f_j) \ge y_j - y_i > 0$ because $f_i \ge f_j$. By the exact algebraic identity
+\[
+  (w_i + w_j)(w_i a^2 + w_j b^2) = w_i w_j (a + b)^2 + (w_i a - w_j b)^2 \ge w_i w_j (y_j - y_i)^2,
+\]
+dividing by $w_i + w_j > 0$ yields \eqref{eq:misspec}.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_identifiability_power_and_curvature.pdf}
+  \caption{Matched synthetic floor-injection power analysis ($n=5$, $60$ repetitions per level, declared grid $a \in [10^{-4}, 1.0]$) and verification of Theorem~\ref{thm:curvature}.
+  \textbf{(a)} Detection rates for BIC and AICc across three designs: the $N=80$ one-octave window ($R=2, a_0\Delta=0.80$), the $N=24$ multi-octave window at matched decay rate $a_0=0.10$ ($R=5, a_0\Delta=0.40$), and $N=24$ at $a_0=0.30$ ($R=5, a_0\Delta=1.20$). Despite having a larger octave ratio ($R=5 > 2$), the $a_0\Delta=0.40$ design has \emph{strictly lower} detection power than the $R=2, a_0\Delta=0.80$ design, confirming that the dimensionless decay span $a_0\Delta$---not octave ratio alone---controls identifiability.
+  \textbf{(b)} Exact noiseless WLS $\Delta\chi^2$ vs.\ Theorem~\ref{thm:curvature}'s leading formula $\frac{7}{32}(D_0/\sigma)^2 p^2 (a_0\Delta)^4$ at $D_0/\sigma = 20, p=1/2$, agreeing within $0.1\%\text{--}3.3\%$ for $a_0\Delta \in [0.6, 1.2]$.}
+  \label{fig:power}
+\end{figure}
+
+Figure~\ref{fig:power} corroborates both predictions quantitatively.
+First, at $D_0/\sigma = 20, p = 1/2$, the ratio of exact noiseless WLS $\Delta\chi^2$ to Theorem~\ref{thm:curvature}'s leading expression \eqref{eq:fourth-power} is $1.0008$ at $a_0\Delta = 0.6$, $0.9949$ at $a_0\Delta = 0.8$, $0.9909$ at $a_0\Delta = 1.0$, and $0.9671$ at $a_0\Delta = 1.2$.
+Second, comparing matched synthetic power curves resolves the $N=24$ vs.\ $N=80$ ambiguity raised against Version~1: on $\epsilon \in \{2,4,6,8,10\}$ ($\Delta = 4$, octave ratio $R=5$) with $a_0 = 0.10$ ($a_0\Delta = 0.40$), AICc has $0\%$ detection even at $D_0/\sigma = 80$ and BIC reaches only $53\%$ at $D_0/\sigma = 80$; on $\epsilon \in \{16,20,24,28,32\}$ ($\Delta=8$, $R=2$) with $a_0 = 0.10$ ($a_0\Delta = 0.80$), BIC reaches $77\%$ at $D_0/\sigma = 10$ and $93\%$ at $D_0/\sigma = 15$ while AICc reaches only $72\%$ at $D_0/\sigma = 80$; only when $a_0\Delta$ reaches $1.20$ ($N=24, a_0=0.30$) do both BIC ($88\%$ at $5\sigma$) and AICc ($88\%$ at $15\sigma$) gain substantial power.
+
+\section{$\bbZ_2$-Resolved Davies $\omega = 0$ Witness Theory and Thermodynamic Dilution}
+\label{sec:davies}
+
+\subsection{Self-Contained Finite-Dimensional Davies Generator and KMS Dirichlet Identity}
+To establish an exact, self-contained witness framework independent of spatial curve fitting, consider a finite-dimensional system Hamiltonian $H = \sum_n E_n \Pi_n$ on $\calH$ ($\dim \calH = d < \infty$) coupled via a Hermitian operator $S = S^\dagger$ to a thermal bath at inverse temperature $\beta > 0$ with Gibbs state $\sigma := e^{-\beta H} / \Tr(e^{-\beta H}) > 0$.
+Define the lowering Bohr operators
+\begin{equation}
+  S(\omega) := \sum_{E_n - E_m = \omega} \Pi_m S \Pi_n, \qquad S(-\omega) = S(\omega)^\dagger, \qquad [H, S(\omega)] = -\omega\,S(\omega),
+  \label{eq:bohr-ops}
+\end{equation}
+where in particular $S(0) = \sum_n \Pi_n S \Pi_n = S(0)^\dagger$ commutes with $H$.
+The strict-secular Heisenberg-picture Davies generator~\cite{Davies1974,Spohn1978,BreuerPetruccione2002} is
+\begin{equation}
+  \calL^\dagger(O) = i[H_{\mathrm{eff}}, O] + \sum_{\omega} \gamma(\omega)\!\left(S(\omega)^\dagger O S(\omega) - \frac{1}{2}\{S(\omega)^\dagger S(\omega), O\}\right),
+  \label{eq:davies-gen}
+\end{equation}
+with $[H_{\mathrm{eff}}, H] = 0$, nonnegative spectral weights $\gamma(\omega) \ge 0$, and KMS detailed balance
+\begin{equation}
+  \gamma(-\omega) = e^{-\beta\omega}\gamma(\omega) \qquad \forall \omega.
+  \label{eq:kms-db}
+\end{equation}
+Equip $M_d(\bbC)$ with the KMS inner product $\ip{A}{B}_\sigma := \Tr(\sigma^{1/2} A^\dagger \sigma^{1/2} B)$ and norm $\norm{O}_{2,\sigma} := \sqrt{\ip{O}{O}_\sigma}$.
+
+\begin{theorem}[KMS-Symmetric Davies Dirichlet Identity and $\bbZ_2$ Parity-Block Decoupling]
+\label{thm:davies-dirichlet}
+Under \eqref{eq:bohr-ops}--\eqref{eq:kms-db}:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+  \item For every $O \in M_d(\bbC)$, the Davies Dirichlet form $\calE_\sigma(O) := -\operatorname{Re}\ip{O}{\calL^\dagger(O)}_\sigma$ satisfies
+  \begin{equation}
+    \calE_\sigma(O) = \frac{1}{2}\sum_{\omega} \sqrt{\gamma(\omega)\gamma(-\omega)}\,\norm{[S(\omega), O]}_{2,\sigma}^2
+    \;\ge\; \calE_\sigma^{(0)}(O) := \frac{\gamma(0)}{2}\norm{[S(0), O]}_{2,\sigma}^2 \;\ge\; 0.
+    \label{eq:dirichlet-id}
+  \end{equation}
+  \item If $P$ is a Hermitian involution ($P^\dagger = P$, $P^2 = I$) with $[H, P] = [S, P] = 0$, then for every parity-even operator $O_{\mathrm{even}}$ ($P O_{\mathrm{even}} P = O_{\mathrm{even}}$) and every parity-odd operator $O_{\mathrm{odd}}$ ($P O_{\mathrm{odd}} P = -O_{\mathrm{odd}}$),
+  \begin{equation}
+    \ip{O_{\mathrm{even}}}{O_{\mathrm{odd}}}_\sigma = 0 \qquad \text{and} \qquad
+    \ip{[S(0), O_{\mathrm{even}}]}{[S(0), O_{\mathrm{odd}}]}_\sigma = 0.
+    \label{eq:parity-decouple}
+  \end{equation}
+  Consequently, the finite-dimensional generalized eigenproblem $K c = \lambda G c$ on any $P$-invariant operator subspace $\calA_\epsilon$ (in particular any Pauli block) decouples strictly into $\bbZ_2$-even and $\bbZ_2$-odd sub-blocks.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $[H_{\mathrm{eff}}, \sigma] = 0$, $\operatorname{Re}\ip{O}{i[H_{\mathrm{eff}}, O]}_\sigma = 0$. For the dissipative sum, write $\sigma^{1/2} S(\omega) = e^{\beta\omega/2} S(\omega) \sigma^{1/2}$ (from $[H, S(\omega)] = -\omega S(\omega)$) and $\sigma^{1/2} S(\omega)^\dagger = e^{-\beta\omega/2} S(\omega)^\dagger \sigma^{1/2}$. Using cyclicity of trace and $\gamma(\omega) e^{-\beta\omega/2} = \sqrt{\gamma(\omega)\gamma(-\omega)} =: w_\omega = w_{-\omega}$, pairing $\pm\omega$ yields
+\begin{align*}
+  -\ip{O}{\calD^\dagger(O)}_\sigma
+  &= \sum_\omega \gamma(\omega)\!\left[\frac{1}{2}\Tr\bigl(\sigma^{1/2} O^\dagger \sigma^{1/2}(S(\omega)^\dagger S(\omega) O + O S(\omega)^\dagger S(\omega))\bigr) - \Tr\bigl(\sigma^{1/2} O^\dagger \sigma^{1/2} S(\omega)^\dagger O S(\omega)\bigr)\right] \\
+  &= \frac{1}{2}\sum_\omega w_\omega \Tr\bigl(\sigma^{1/2}[S(\omega), O]^\dagger \sigma^{1/2}[S(\omega), O]\bigr)
+  = \frac{1}{2}\sum_\omega w_\omega \norm{[S(\omega), O]}_{2,\sigma}^2,
+\end{align*}
+where the diagonal $\omega = 0$ term has $w_0 = \gamma(0)$ and every $\omega \neq 0$ term is nonnegative because $w_\omega \ge 0$ and $\norm{\cdot}_{2,\sigma}^2 \ge 0$.
+(ii) Diagonalizing $H$ and $P$ simultaneously gives $P = \diag(p_i)$ ($p_i \in \{\pm 1\}$), $\sigma^{1/2} = \diag(s_i)$, and $S(0) = \diag(e_i)$ (within each nondegenerate or $P$-resolved block). Parity forces $(O_{\mathrm{even}})_{ij} = 0$ whenever $p_i p_j = -1$ and $(O_{\mathrm{odd}})_{ij} = 0$ whenever $p_i p_j = +1$, so their entrywise supports are disjoint; since $[S(0), O]_{ij} = (e_i - e_j) O_{ij}$ preserves support, both KMS inner products vanish entrywise.
+\end{proof}
+
+\subsection{Explicit Rate Definitions and Resolution of the Max-vs-Min Gr\"onwall Flaw}
+Let $\calA_\epsilon^{(L)}$ denote the $(4^L - 1)$-dimensional real span of traceless Pauli strings supported on the contiguous block $\{j_0 + \epsilon, \dots, j_0 + \epsilon + L - 1\}$ of length $L$.
+To fix Version~1's undefined $\kappa(\epsilon)$ and its invalid maximum-to-Gr\"onwall claim, we define \emph{both} extremal instantaneous KMS decay rates on $\calA_\epsilon^{(L)}$:
+\begin{align}
+  \kappa_{\sup}(\epsilon; L) &:= \sup_{0 \neq O \in \calA_\epsilon^{(L)}} \frac{\calE_\sigma(O)}{\norm{O}_{2,\sigma}^2}
+  \;\ge\; \kappa_{\mathrm{opt}}^{(0)}(\epsilon; L) := \frac{\gamma(0)}{2} R_{\mathrm{opt}}^{(L)}(\epsilon),
+  & R_{\mathrm{opt}}^{(L)}(\epsilon) &:= \max_{0 \neq O \in \calA_\epsilon^{(L)}} \frac{\norm{[S(0), O]}_{2,\sigma}^2}{\norm{O}_{2,\sigma}^2}, \label{eq:ksup}\\
+  \kappa_{\inf}(\epsilon; L) &:= \inf_{0 \neq O \in \calA_\epsilon^{(L)}} \frac{\calE_\sigma(O)}{\norm{O}_{2,\sigma}^2}
+  \;\ge\; \kappa_{\inf}^{(0)}(\epsilon; L) := \frac{\gamma(0)}{2} R_{\inf}^{(L)}(\epsilon),
+  & R_{\inf}^{(L)}(\epsilon) &:= \min_{0 \neq O \in \calA_\epsilon^{(L)}} \frac{\norm{[S(0), O]}_{2,\sigma}^2}{\norm{O}_{2,\sigma}^2}. \label{eq:kinf}
+\end{align}
+
+\begin{theorem}[Max-vs-Min Gr\"onwall Dichotomy, Counterexamples, and Nested-Support Monotonicity]
+\label{thm:gronwall}
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+  \item \textbf{Valid operational meaning of $R_{\mathrm{opt}}(\epsilon) > 0$:} Whenever $\gamma(0) > 0$ and $R_{\mathrm{opt}}^{(L)}(\epsilon) > 0$, there exists an explicit local witness $O^* \in \calA_\epsilon^{(L)}$ whose initial logarithmic KMS-norm decay rate satisfies
+  \[
+    -\left.\frac{d}{dt}\right|_{t=0}\ln\norm{e^{t\calL^\dagger}(O^*)}_{2,\sigma}
+    = \frac{\calE_\sigma(O^*)}{\norm{O^*}_{2,\sigma}^2} \ge \frac{\gamma(0)}{2} R_{\mathrm{opt}}^{(L)}(\epsilon) > 0,
+  \]
+  which certifies $\calA_\epsilon^{(L)} \not\subset \ker\calE_\sigma$ (no decoherence-free local algebra on that block).
+  \item \textbf{Conditional invariant-subspace Gr\"onwall bound:} If $\calV \subseteq M_d(\bbC)$ is a $\calL^\dagger$-invariant subspace ($\calL^\dagger(\calV) \subseteq \calV$) on which $\inf_{0 \neq O \in \calV} \calE_\sigma(O)/\norm{O}_{2,\sigma}^2 \ge \lambda > 0$, then $\norm{e^{t\calL^\dagger}(O)}_{2,\sigma} \le e^{-\lambda t}\norm{O}_{2,\sigma}$ for every $O \in \calV$ and $t \ge 0$.
+  \item \textbf{Exact refutation of maximum-to-Gr\"onwall (Witness~4.2a) and non-invariant subspaces (Witness~4.2b):} On one qubit ($d=2$, $\sigma = I/2$, $S(0) = Z$, $\gamma(0) = 1$, $\calL_{(0)}^\dagger(O) = Z O Z - O$):
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item \emph{Witness~4.2a:} On $\calA = \operatorname{span}\{Z, X\}$, $R_{\mathrm{opt}}(\calA) = R(X) = 4 > 0$, yet $Z \in \calA$ satisfies $[S(0), Z] = 0$, so $R_{\inf}(\calA) = 0$ and $\norm{e^{t\calL_{(0)}^\dagger}(Z)}_{2,\sigma} \equiv \norm{Z}_{2,\sigma}$ (no uniform exponential decay envelope).
+    \item \emph{Witness~4.2b:} On the $1$-dimensional \emph{non-invariant} subspace $\calA = \operatorname{span}\{Z + X\}$, even the minimum equals the maximum: $R_{\inf}(\calA) = R_{\mathrm{opt}}(\calA) = 2 > 0$ ($\kappa_{\inf}^{(0)} = 1$). Yet exact evolution gives $O(t) = e^{t\calL_{(0)}^\dagger}(Z + X) = Z + r X$ with $r := e^{-2t} \in (0, 1)$, whose norm squared satisfies
+    \begin{equation}
+      \norm{O(t)}_{2,I/2}^2 - r \norm{O(0)}_{2,I/2}^2 = (1 + r^2) - 2r = (1 - r)^2 > 0 \qquad \forall t > 0,
+      \label{eq:gronwall-refute}
+    \end{equation}
+    violating the naive Gr\"onwall bound $e^{-2\kappa_{\inf}^{(0)} t}\norm{O(0)}_{2,I/2}^2$ at every $t > 0$ and converging to $1 > 0$ as $t \to \infty$.
+  \end{itemize}
+  \item \textbf{Opposite nested-support monotonicity:} Since $\calA_\epsilon^{(L)} \subset \calA_\epsilon^{(L+1)}$, variational monotonicity implies
+  \begin{equation}
+    R_{\mathrm{opt}}^{(L+1)}(\epsilon) \ge R_{\mathrm{opt}}^{(L)}(\epsilon) \qquad \text{and} \qquad
+    R_{\inf}^{(L+1)}(\epsilon) \le R_{\inf}^{(L)}(\epsilon).
+    \label{eq:nested-mono}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $O(t) = e^{t\calL^\dagger}(O^*)$, $\frac{d}{dt}\norm{O(t)}_{2,\sigma}^2 = 2\operatorname{Re}\ip{O(t)}{\calL^\dagger(O(t))}_\sigma = -2\calE_\sigma(O(t))$, so at $t=0$, $-\frac{d}{dt}\ln\norm{O(t)}_{2,\sigma}\big|_{t=0} = \calE_\sigma(O^*)/\norm{O^*}_{2,\sigma}^2 \ge \frac{\gamma(0)}{2} R_{\mathrm{opt}}^{(L)}(\epsilon) > 0$.
+(ii) If $\calL^\dagger(\calV) \subseteq \calV$, then $O(t) \in \calV$ for all $t \ge 0$, whence $\frac{d}{dt}\norm{O(t)}_{2,\sigma}^2 = -2\calE_\sigma(O(t)) \le -2\lambda \norm{O(t)}_{2,\sigma}^2$; Gr\"onwall's lemma gives $\norm{O(t)}_{2,\sigma}^2 \le e^{-2\lambda t}\norm{O(0)}_{2,\sigma}^2$.
+(iii) Direct evaluation using $\norm{M}_{2,I/2}^2 = \frac{1}{2}\Tr(M^\dagger M)$ gives $\norm{X}_{2,I/2}^2 = \norm{Z}_{2,I/2}^2 = 1$, $\norm{[Z, X]}_{2,I/2}^2 = \norm{2iY}_{2,I/2}^2 = 4$, $\norm{[Z, Z]}_{2,I/2}^2 = 0$, $\norm{Z+X}_{2,I/2}^2 = 2$, and $\norm{[Z, Z+X]}_{2,I/2}^2 = 4$, so $R_{\inf}(\operatorname{span}\{Z+X\}) = 4/2 = 2$. Since $\calL_{(0)}^\dagger(Z) = 0$ and $\calL_{(0)}^\dagger(X) = -2X$, $e^{t\calL_{(0)}^\dagger}(Z+X) = Z + e^{-2t}X$ has $\norm{O(t)}_{2,I/2}^2 = 1 + e^{-4t}$, yielding \eqref{eq:gronwall-refute}.
+(iv) Immediate from taking the maximum and minimum of the same Rayleigh quotient over nested subsets $\calA_\epsilon^{(L)} \subset \calA_\epsilon^{(L+1)}$.
+\end{proof}
+
+\subsection{$\bbZ_2$-Parity Selection and Parity-Split Thermodynamic Dilution}
+We now resolve both Version~1's $S=X$ null puzzle and the missing thermodynamic $N$-scaling of the Davies $\omega=0$ witness on the open TFIM \eqref{eq:tfim-H}.
+
+\begin{theorem}[$\bbZ_2$-Parity Selection and Parity-Split Thermodynamic Dilution]
+\label{thm:dilution}
+Consider the open TFIM \eqref{eq:tfim-H} of length $N \ge 2$ with parity $P = \prod_{i=1}^N Z_i$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+  \item \textbf{Exact $\bbZ_2$-odd vanishing:} If $P S P = -S$ (e.g., $S = X_{j_0}$ or $S = Y_{j_0}$ at any site $j_0$) and $\spec(H|_{\calH_+}) \cap \spec(H|_{\calH_-}) = \emptyset$, then every eigenspace projector $\Pi_n$ has definite parity ($P\Pi_n = \Pi_n P = \pm\Pi_n$), forcing $\Pi_n S \Pi_n = 0$ for every $n$ and hence $S(0) = 0$ identically.
+  \item \textbf{Exact Bogoliubov-fermion representation for $S = Z_{j_0}$:} Let $B \in \bbR^{N\times N}$ be the bidiagonal coupling matrix with $B_{j,j} = h$ ($1 \le j \le N$) and $B_{j+1,j} = J$ ($1 \le j \le N-1$), with singular value decomposition $B = \Phi \Sigma \Psi^T$ ($\Phi, \Psi \in O(N)$, singular values $\varepsilon_q > 0$). Under generic nondegenerate single-particle energies $\varepsilon_p \neq \varepsilon_q$ ($p \neq q$), the $\omega=0$ projection of $Z_{j_0}$ is
+  \begin{equation}
+    Z_{j_0}(0) = \sum_{q=1}^{N} \alpha_q(j_0)\,\mathcal{N}_q, \qquad \alpha_q(j_0) := \Phi_{j_0, q}\,\Psi_{j_0, q},
+    \label{eq:z0-bogoliubov}
+  \end{equation}
+  where $\mathcal{N}_q = 1 - 2\eta_q^\dagger\eta_q$ are commuting Bogoliubov mode parities ($\mathcal{N}_q^2 = I$). Orthogonality of $\Phi, \Psi$ yields the exact $\ell_1$ sum rule and $\ell_2$ dilution inequality:
+  \begin{equation}
+    \sum_{q=1}^{N} \abs{\alpha_q(j_0)} \le 1, \qquad
+    \norm{Z_{j_0}(0)}_{2,I/2^N}^2 = \sum_{q=1}^{N} \alpha_q(j_0)^2 \le \alpha_{\max}(j_0) := \max_{1 \le q \le N} \abs{\alpha_q(j_0)}.
+    \label{eq:l1-l2}
+  \end{equation}
+  \item \textbf{Uniform-in-$\beta$ $O(N^{-2})$ dilution in the parity-even quadratic sector ($Z_k$):} Since $Z_k = -i w_{2k-1} w_{2k}$ is quadratic in Bogoliubov fermions, every nonzero matrix element $(Z_k)_{mn}$ connects eigenstates differing in at most two mode occupations $\mathcal{N}_p, \mathcal{N}_q$ (each shifting by $\pm 2$), so $|e_m - e_n| \le 4\alpha_{\max}(j_0)$. Therefore, unconditionally for \emph{all} $\beta \ge 0$ and \emph{all} sites $k \in \{1,\dots,N\}$,
+  \begin{equation}
+    R(Z_k; N, \beta) = \frac{\norm{[Z_{j_0}(0), Z_k]}_{2,\sigma}^2}{\norm{Z_k}_{2,\sigma}^2} \le 16\,\alpha_{\max}(j_0)^2.
+    \label{eq:even-n2}
+  \end{equation}
+  \item \textbf{Universal $\beta = 0$ $O(N^{-1})$ dilution for arbitrary Pauli strings and full $L=1$ blocks:} At $\beta = 0$ ($\sigma = I/2^N$), for \emph{any} unitary operator $U$ ($U^\dagger U = U U^\dagger = I$)---including every Pauli string of arbitrary support $L \le N$ and every real unit combination $c_1 X_k + c_2 Y_k$ ($c_1^2 + c_2^2 = 1$) in the $L=1$ parity-odd block---unitary invariance of the Frobenius norm gives
+  \begin{equation}
+    \frac{\norm{[Z_{j_0}(0), U]}_{2,I/2^N}^2}{\norm{U}_{2,I/2^N}^2}
+    \le 4\norm{Z_{j_0}(0)}_{2,I/2^N}^2 = 4\sum_{q=1}^{N} \alpha_q(j_0)^2 \le 4\,\alpha_{\max}(j_0).
+    \label{eq:odd-n1}
+  \end{equation}
+  Since delocalized open-chain standing waves satisfy $\Phi_{j_0,q}, \Psi_{j_0,q} = O(N^{-1/2})$, $\alpha_{\max}(j_0) = O(N^{-1})$, proving $R(Z_k; N, \beta) = O(N^{-2})$ (all $\beta \ge 0$) and $R_{\mathrm{opt}}^{(1)}(\epsilon; N, 0) = O(N^{-1})$ (and $R_{\mathrm{opt}}^{(L)}(\epsilon; N, 0) \le 4(4^L - 1)\alpha_{\max}(j_0) = O(4^L/N)$ for every fixed $L$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For any $\Pi_n$ with $P\Pi_n = \Pi_n P = \sigma_n \Pi_n$ ($\sigma_n \in \{\pm 1\}$), $\Pi_n S \Pi_n = \sigma_n^2 \Pi_n S \Pi_n = (\Pi_n P) S (P \Pi_n) = \Pi_n (P S P) \Pi_n = -\Pi_n S \Pi_n$, so $2\,\Pi_n S \Pi_n = 0$.
+(ii) Defining rotated Majoranas $a_q = \sum_j \Phi_{j,q} w_{2j-1}$ and $b_q = \sum_j \Psi_{j,q} w_{2j}$ diagonalizes $H = \sum_q \varepsilon_q (-i a_q b_q)$ with $\mathcal{N}_q = -i a_q b_q$. Inverting $w_{2j_0-1} = \sum_p \Phi_{j_0,p} a_p$ and $w_{2j_0} = \sum_q \Psi_{j_0,q} b_q$ gives $Z_{j_0} = -i \sum_{p,q} \Phi_{j_0,p}\Psi_{j_0,q} a_p b_q$; energy pinching kills all $p \neq q$ terms (and pairing terms $\eta_q^\dagger \eta_q^\dagger, \eta_q \eta_q$ at $\pm 2\varepsilon_q \neq 0$), leaving \eqref{eq:z0-bogoliubov}. Cauchy--Schwarz on unit rows of $\Phi, \Psi \in O(N)$ yields $\sum_q |\Phi_{j_0,q}\Psi_{j_0,q}| \le (\sum_q \Phi_{j_0,q}^2)^{1/2}(\sum_q \Psi_{j_0,q}^2)^{1/2} = 1$, and $\sum_q \alpha_q^2 \le \alpha_{\max}\sum_q |\alpha_q| \le \alpha_{\max}$.
+(iii) In the energy eigenbasis, $\norm{[Z_{j_0}(0), Z_k]}_{2,\sigma}^2 = \sum_{m,n} s_m s_n (e_m - e_n)^2 |(Z_k)_{mn}|^2 \le (4\alpha_{\max})^2 \sum_{m,n} s_m s_n |(Z_k)_{mn}|^2 = 16\alpha_{\max}^2 \norm{Z_k}_{2,\sigma}^2$.
+(iv) By $|x - y|^2 \le 2(|x|^2 + |y|^2)$ entrywise, $\norm{DU - UD}_F^2 \le 2(\norm{DU}_F^2 + \norm{UD}_F^2) = 4\norm{D}_F^2$ for any unitary $U$. Dividing by $2^N = \norm{U}_F^2$ gives \eqref{eq:odd-n1}. Finally, for $O = c_1 X_k + c_2 Y_k$ with $c_1^2 + c_2^2 = 1$, $O^\dagger = O$ and $O^2 = (c_1^2 + c_2^2)I = I$, so every extremal vector in the $\bbZ_2$-odd $L=1$ block is unitary, while $Z_k$ spans the orthogonal $\bbZ_2$-even block.
+\end{proof}
+
+\begin{example}[Exact $N=2$ Rational TFIM Witness ($J=3, h=2$)]
+\label{ex:n2-witness}
+At $N=2$, $J=3$, $h=2$, the Hamiltonian $H = -3 X_1 X_2 - 2(Z_1 + Z_2)$ has four exact rational nondegenerate eigenvalues: $\{-5, +5\}$ in $\calH_+$ (eigenvectors $(3,0,0,1)^T/\sqrt{10}$ and $(-1,0,0,3)^T/\sqrt{10}$) and $\{-3, +3\}$ in $\calH_-$ (eigenvectors $(0,1,1,0)^T/\sqrt{2}$ and $(0,1,-1,0)^T/\sqrt{2}$).
+All four eigenprojectors have rational entries, yielding exact $X_1(0) = Y_1(0) = 0$ (illustrating Theorem~\ref{thm:dilution}(i)) and
+\[
+  Z_1(0) = \frac{4}{25}\begin{pmatrix} 4 & 0 & 0 & 3 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 3 & 0 & 0 & -4 \end{pmatrix}, \qquad
+  \alpha_1 = \alpha_2 = \frac{2}{5}, \qquad \norm{Z_1(0)}_{2,I/4}^2 = \frac{8}{25}.
+\]
+On $\calA_1^{(1)} = \operatorname{span}\{X_2, Y_2, Z_2\}$ at $\beta=0$, the $3\times 3$ eigenproblem is strictly diagonal with $G = I_3$ and $K = \diag(\frac{16}{25}, \frac{16}{25}, \frac{288}{625})$, confirming $0 < R_{\inf} = \frac{288}{625} < \frac{16}{25} = R_{\mathrm{opt}}$, alongside $R(Z_2) = \frac{288}{625} \le \frac{64}{25} = 16\alpha_{\max}^2$ and $R(X_2) = \frac{16}{25} \le \frac{32}{25} = 4\norm{Z_1(0)}_{2,I/4}^2$. Every equality and inequality in this example is machine-checked in Lean~4 (Theorems~26 and~34).
+\end{example}
+
+\subsection{Regenerated $N=10$ Declared Benchmark and Finite-$N$ Scaling}
+Using parity-blocked exact diagonalization (\texttt{scripts/run\_benchmarks\_and\_figures.py}), we regenerate Version~1's declared $N=10$ benchmark from scratch: $J=1$, $h=1.05$, $S = Z_{j_0}$ at $j_0 = \lfloor N/2\rfloor = 5$ (0-indexed, i.e., site~6 of $1\dots 10$), $\gamma(0)=0.1$, $\epsilon \in \{1,2,3\}$, $\beta \in \{0.5, 1, 2\}$, $L \in \{1, 2\}$.
+The minimum cross-parity spectral gap is $2.85 \times 10^{-4} > 0$, confirming that $S = X_{j_0}$ yields $S(0) = 0$ identically by Theorem~\ref{thm:dilution}(i) (explaining Version~1's $\kappa_{\min} \sim 10^{-29}$ as squared IEEE-754 roundoff).
+For $S = Z_{j_0}$, our regenerated bounds reproduce Version~1 Section~4.4's declared ranges to four significant digits:
+\[
+  \kappa_{\mathrm{opt}}^{(0)} \in [1.789 \times 10^{-3},\, 5.721 \times 10^{-3}] \;\;(L=1), \qquad
+  \kappa_{\mathrm{opt}}^{(0)} \in [4.309 \times 10^{-3},\, 6.821 \times 10^{-3}] \;\;(L=2),
+\]
+now plotted consistently in Figure~\ref{fig:davies}(a) (retiring Version~1's $2.4\text{--}5\times$ mismatched Figure~4) together with $\kappa_{\inf}^{(0)}$, which obeys Theorem~\ref{thm:gronwall}(iv)'s opposite monotonicity: enlarging $L=1 \to 2$ \emph{increases} $\kappa_{\mathrm{opt}}^{(0)}$ while \emph{decreasing} $\kappa_{\inf}^{(0)}$ from $[3.475 \times 10^{-4}, 2.113 \times 10^{-3}]$ down to $[4.238 \times 10^{-6}, 1.030 \times 10^{-3}]$!
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_davies_witness_and_n_scaling.pdf}
+  \caption{Regenerated Davies $\omega=0$ witness benchmark and parity-split thermodynamic dilution ($J=1, h=1.05, \gamma(0)=0.1$).
+  \textbf{(a)} Exact $N=10$ declared benchmark ($j_0=5$, 0-indexed) matching Section~4.4 and Table~\ref{tab:davies} verbatim (retiring Version~1's mismatched Fig.~4), contrasting $\kappa_{\mathrm{opt}}^{(0)}$ ($L=1,2$) with $\kappa_{\inf}^{(0)}$ ($L=1$, $Z_k$).
+  \textbf{(b)} Parity-resolved $N$-scaling at $\epsilon=1, L=1$ ($j_0 = N/2 - 1$): parity-odd $\kappa_{\mathrm{opt}}^{(0)}$ ($X_k, Y_k$) scales as $\Theta(N^{-1})$ below Theorem~\ref{thm:dilution}(iv)'s $\beta=0$ BdG upper bound, while parity-even $\kappa_{\inf}^{(0)}$ ($Z_k$) scales as $\Theta(N^{-2})$ below Theorem~\ref{thm:dilution}(iii)'s uniform-in-$\beta$ BdG upper bound (plotted up to $N=80$).}
+  \label{fig:davies}
+\end{figure}
+
+Table~\ref{tab:davies} and Figure~\ref{fig:davies}(b) exhibit the exact parity-split $N$-scaling across $N \in \{4,6,8,10\}$ (ED) and $N$ up to $80$ (exact $N \times N$ BdG SVD).
+At $\beta = 0$, $N \cdot \kappa_{\mathrm{opt}}^{(0)}$ approaches the constant $0.100$ ($0.0984, 0.0992, 0.0995, 0.0997$ for $N=4,6,8,10$) while $N^2 \cdot \kappa_{\inf}^{(0)}$ approaches $0.18$ ($0.1545, 0.1677, 0.1751, 0.1799$), confirming $\Theta(N^{-1})$ odd-sector vs.\ $\Theta(N^{-2})$ even-sector dilution at both $\beta=0$ and $\beta=1$.
+Thus, while the $\omega=0$ commutator witness produces a strictly positive, certified instantaneous decay floor at any fixed finite $N$, a \emph{single} localized coupling $S = Z_{j_0}$ does \emph{not} sustain an $O(1)$ witness floor in the $N \to \infty$ thermodynamic limit (matching the boundary-bath dilution phenomenon of~\cite{ErikssonStressTestRIP}; recovering an $O(1)$ thermodynamic floor requires an extensive bath coupling $\sum_{j \in B} Z_j$ with $|B| = \Theta(N)$).
+
+\begin{table}[t]
+\centering
+\caption{Parity-resolved $N$-scaling of the Davies $\omega=0$ witness at $J=1, h=1.05, \gamma(0)=0.1, \epsilon=1, L=1$ ($j_0 = N/2 - 1$, 0-indexed), comparing exact parity-blocked ED against Theorem~\ref{thm:dilution}'s Bogoliubov--de Gennes upper bounds $\mathrm{UB}_{\mathrm{even}} = \frac{\gamma(0)}{2}\cdot 16\alpha_{\max}^2$ and $\mathrm{UB}_{\mathrm{odd}} = \frac{\gamma(0)}{2}\cdot 4\sum_q \alpha_q^2$.}
+\label{tab:davies}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rccccccccc@{}}
+\toprule
+$N$ & $\sum_q |\alpha_q|$ & $\alpha_{\max}$ & $\kappa_{\inf}^{(0)}$ ($\beta=0$) & $\kappa_{\inf}^{(0)}$ ($\beta=1$) & $\mathrm{UB}_{\mathrm{even}}$ & $\kappa_{\mathrm{opt}}^{(0)}$ ($\beta=0$) & $\kappa_{\mathrm{opt}}^{(0)}$ ($\beta=1$) & $\mathrm{UB}_{\mathrm{odd}}$ \\
+\midrule
+$4$  & $0.7788$ & $0.3789$ & $9.654\times 10^{-3}$ & $3.692\times 10^{-3}$ & $1.149\times 10^{-1}$ & $2.461\times 10^{-2}$ & $1.755\times 10^{-2}$ & $4.541\times 10^{-2}$ \\
+$6$  & $0.8428$ & $0.2853$ & $4.659\times 10^{-3}$ & $1.721\times 10^{-3}$ & $6.513\times 10^{-2}$ & $1.654\times 10^{-2}$ & $1.104\times 10^{-2}$ & $3.148\times 10^{-2}$ \\
+$8$  & $0.8412$ & $0.2251$ & $2.736\times 10^{-3}$ & $1.012\times 10^{-3}$ & $4.055\times 10^{-2}$ & $1.244\times 10^{-2}$ & $7.759\times 10^{-3}$ & $2.410\times 10^{-2}$ \\
+$10$ & $0.8259$ & $0.1850$ & $1.799\times 10^{-3}$ & $6.676\times 10^{-4}$ & $2.739\times 10^{-2}$ & $9.968\times 10^{-3}$ & $5.875\times 10^{-3}$ & $1.953\times 10^{-2}$ \\
+$24$ & $0.8341$ & $0.0812$ & --- & --- & $5.272\times 10^{-3}$ & --- & --- & $8.407\times 10^{-3}$ \\
+$80$ & $0.8341$ & $0.0248$ & --- & --- & $4.932\times 10^{-4}$ & --- & --- & $2.580\times 10^{-3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Verification Boundary, Reproducibility, and Explicit Non-Claims}
+\label{sec:boundary}
+
+Table~\ref{tab:boundary} documents the exact one-to-one mapping between every claim in this manuscript, its standalone zero-Mathlib Lean~4.36.0 machine-checked endpoints (\texttt{lean/TFIMInfluenceWitness.lean} and \texttt{lean/AuditAxioms.lean}, 34 audited theorems, \texttt{-DwarningAsError=true}, 0 \texttt{sorry}, 0 \texttt{native\_decide}, axioms strictly within \texttt{[propext, Quot.sound]}), its AST-audited zero-float Python/SymPy tests (\texttt{src/exact\_verify.py}, \texttt{src/ast\_zero\_float\_audit.py}, 7/7 \texttt{pytest -W error}), and the deterministic numerical companion (\texttt{scripts/run\_benchmarks\_and\_figures.py}).
+
+\begin{table}[htbp]
+\centering
+\caption{One-to-one formalization boundary and verification matrix for \texttt{ARR-2026-483TABVBKH939V3Q} Version~2.}
+\label{tab:boundary}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{4.8cm}@{}}
+\toprule
+Manuscript Result & Machine-Checked Lean~4.36.0 (34 Thms) & SymPy Zero-Float / Numerical Scope \\
+\midrule
+Core exact field, Cauchy--Schwarz, Rayleigh monotonicity, $\Tr(AB)=\Tr(BA)$ &
+Thms~1--5: \texttt{cauchy\_schwarz\_fin}, \texttt{sq\_nonneg\_diff}, \texttt{weighted\_pair\_monotone\_lb}, \texttt{rayleigh\_quotient\_nested\_bounds}, \texttt{mTrace\_mul\_comm} &
+Exact algebraic primitives over $\bbQ$ and $M_d(\bbQ[i])$; zero external libraries. \\
+\addlinespace[3pt]
+Sec.~\ref{sec:covariance}: Majorana covariance closure, skew-symmetry, $\bbZ_2$ parity \& 1-site $D_{\mathrm{tr}}$ (Thm.~\ref{thm:cov-closure}) &
+Thms~6--13: \texttt{majorana\_dephasing\_adjoint\_formula}, \texttt{dephasing\_cov\_rhs\_skew\_symmetric}, \texttt{amp\_damp\_cov\_rhs\_skew\_symmetric}, \texttt{tfim\_n2\_majorana\_identities}, \texttt{tfim\_n2\_dephasing\_cov\_closure\_exact}, \texttt{tfim\_n2\_amp\_damp\_cov\_closure\_exact}, \texttt{parity\_preserves\_dephasing\_and\_amp\_damp}, \texttt{parity\_even\_single\_qubit\_trace\_distance} &
+Suite~1 verifies $N=2,3$ exact matrix closure in SymPy; numerical script cross-checks $N=4$ full $16\times 16$ GKLS ($<5\times 10^{-15}$) and integrates $N=80, 24$ (Fig.~\ref{fig:tfim-cov}, Table~\ref{tab:wls}). \\
+\addlinespace[3pt]
+Sec.~\ref{sec:identifiability}: AICc wall (Thm.~\ref{thm:aicc}), curvature-span \& minimax (Thm.~\ref{thm:curvature}), misspecification floor (Thm.~\ref{thm:misspec}) &
+Thms~14--20: \texttt{aicc\_penalty\_gap\_formula}, \texttt{aicc\_penalty\_exact\_values}, \texttt{aicc\_penalty\_strictly\_decreasing}, \texttt{uniform\_five\_point\_curvature\_constant}, \texttt{curvature\_fraction\_bound}, \texttt{minimax\_constant\_exp\_approximation}, \texttt{monotone\_misspecification\_floor} &
+Suite~2 verifies symbolic Taylor/log-curvature expansions in SymPy; numerical script runs $60$-rep power curves on $N=80$ \& $N=24$ and verifies $(a_0\Delta)^4$ (Fig.~\ref{fig:power}). \\
+\addlinespace[3pt]
+Sec.~\ref{sec:davies}: KMS Dirichlet identity, parity decoupling, $\bbZ_2$-odd null, Witnesses~4.2a/b (Thms.~\ref{thm:davies-dirichlet}--\ref{thm:gronwall}) &
+Thms~21--28: \texttt{kmsInner\_pos\_definite}, \texttt{omega0\_dirichlet\_commutator\_identity}, \texttt{full\_davies\_ge\_omega0\_floor}, \texttt{parity\_block\_decoupling\_kms\_gram\_and\_dirichlet}, \texttt{z2\_odd\_coupling\_zero\_diagonal\_projection}, \texttt{tfim\_n2\_x\_coupling\_s0\_vanishes\_exact}, \texttt{max\_rayleigh\_does\_not\_imply\_gronwall\_witness}, \texttt{non\_invariant\_subspace\_breaks\_gronwall\_witness} &
+Suites~3--4 verify $d=3$ complex KMS identity, Witnesses~4.2a/b, and $N=2$ rational TFIM in SymPy. Conditional Gr\"onwall step (Thm.~\ref{thm:gronwall}(ii)) is proved analytically in the text. \\
+\addlinespace[3pt]
+Sec.~\ref{sec:davies}: Bogoliubov $\ell_1/\ell_2$, $O(N^{-2})$ even \& $O(N^{-1})$ $\beta=0$ odd dilution, $N=2$ witness (Thm.~\ref{thm:dilution}, Ex.~\ref{ex:n2-witness}) &
+Thms~29--34: \texttt{bogoliubov\_l1\_sum\_rule}, \texttt{bogoliubov\_l2\_le\_linf\_bound}, \texttt{even\_sector\_two\_mode\_commutator\_bound}, \texttt{infinite\_temp\_universal\_commutator\_bound}, \texttt{l1\_block\_unitary\_extremal\_bound}, \texttt{tfim\_n2\_z\_coupling\_exact\_witness\_values} &
+Suite~5 verifies symbolic $L=1$ unitarity and $4$-mode rational bounds; numerical script regenerates $N=10$ benchmark and $N\in\{4,6,8,10\}$ ED + $N\le 80$ BdG scaling (Fig.~\ref{fig:davies}, Table~\ref{tab:davies}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Explicit Non-Claims and Scope Boundaries.}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{No thermodynamic $O(1)$ floor for a single local coupling:} Theorem~\ref{thm:dilution} and Table~\ref{tab:davies} show that a single-site coupling $S = Z_{j_0}$ produces a strictly positive Davies $\omega=0$ witness floor at every finite $N$, which dilutes to zero as $O(N^{-2})$ (parity-even $Z_k$, all $\beta \ge 0$) and $O(N^{-1})$ (parity-odd $X_k, Y_k$, proved at $\beta=0$ and observed at $\beta=1$).
+  \item \emph{No bulk amplitude-damping Gaussian closure:} Theorem~\ref{thm:cov-closure}(ii) holds strictly for boundary amplitude damping ($k=1$ or $k=N$); bulk $k > 1$ amplitude damping breaks quadratic closure via Jordan--Wigner strings.
+  \item \emph{No finite-$\beta$ proof of $O(N^{-1})$ odd-sector upper bound:} Theorem~\ref{thm:dilution}(iv)'s unitary-invariance upper bound \eqref{eq:odd-n1} is proved analytically and in Lean~4 at $\beta = 0$; at finite $\beta > 0$, $\Theta(N^{-1})$ scaling in the odd sector is established numerically by parity-blocked ED for $N \in \{4,6,8,10\}$ (while the even-sector $O(N^{-2})$ bound \eqref{eq:even-n2} holds unconditionally for all $\beta \ge 0$).
+  \item \emph{Analytic vs.\ discrete Lean boundary:} Continuous-time Gr\"onwall integration (Theorem~\ref{thm:gronwall}(ii)), RK4 ODE propagation, and floating-point ED/BdG eigenproblems are proved analytically or verified numerically in \texttt{scripts/run\_benchmarks\_and\_figures.py}, whereas all 34 finite-dimensional rational/complex-matrix algebraic identities, bounds, and counterexamples are formally checked in Lean~4.36.0.
+\end{enumerate}
+
+\FloatBarrier
+\section{Conclusions}
+\label{sec:conclusions}
+
+We have replaced Version~1's unpreserved numerical surrogates and flawed witness-envelope sketch with a unified, self-contained, and formally verified theory of operational influence proxies in the open transverse-field Ising chain.
+For localized Markovian noise, exact Majorana covariance closure (Theorem~\ref{thm:cov-closure}) eliminates TEBD/MCWF sampling uncertainty and proves why post--light-cone one-site trace distances exhibit ballistic attenuation with coherent open-boundary reflection upticks.
+For parametric floor testing, exact small-sample AICc penalties (Theorem~\ref{thm:aicc}), the $(a_0\Delta)^4$ curvature-span collinearity law (Theorem~\ref{thm:curvature}), and the monotone-model misspecification floor (Theorem~\ref{thm:misspec}) establish that narrow-$n$ model selection is governed by dimensionless decay span and goodness-of-fit rather than octave ratio alone.
+Finally, for the secular Davies $\omega=0$ witness, separating $\kappa_{\sup}$ from $\kappa_{\inf}$ with explicit counterexamples (Theorem~\ref{thm:gronwall}), proving $\bbZ_2$-parity selection and Bogoliubov-fermion dilution (Theorem~\ref{thm:dilution}), and regenerating the $N=10$ benchmark and $N$-scaling from scratch clarify both when a controlled finite-$N$ witness floor exists and why a single local bath coupling dilutes as $O(N^{-1})/O(N^{-2})$ with system size.
+
+\paragraph{Data and Code Availability.}
+The standalone Lean~4.36.0 formalization, AST-audited zero-float Python/SymPy suite, reproducible numerical benchmark and figure generator, and this manuscript are archived under the MIT license (manuscript CC-BY-4.0, data CC0-1.0) at \url{https://github.com/lluiseriksson/tfim-influence-proxies-v2} (release tag \texttt{v1.0.0}) and \url{https://airr.science/papers/ARR-2026-483TABVBKH939V3Q/}.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

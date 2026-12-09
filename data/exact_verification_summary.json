@@ -1,0 +1,42 @@
+{
+  "suite_1_majorana_covariance_closure": {
+    "N=2": "exact_closure_and_parity_pass",
+    "N=3": "exact_closure_and_parity_pass"
+  },
+  "suite_2_small_sample_identifiability": {
+    "aicc_penalties": {
+      "n=5": "20",
+      "n=6": "10",
+      "n=8": "28/5",
+      "n=12": "11/3"
+    },
+    "five_point_V2": "14",
+    "five_point_curvature_prefactor": "7/32",
+    "nonmonotone_pair_chi2_lb": "25/2",
+    "constant_fit_chi2": "86/5"
+  },
+  "suite_3_davies_dirichlet_and_gronwall_refutations": {
+    "d3_dirichlet_value": "4042867763/9878400000",
+    "witness_4_2a_R_X": "4",
+    "witness_4_2a_R_Z": "0",
+    "witness_4_2b_R_1D": "2",
+    "witness_4_2b_gap_identity": "||Z + r X||^2 - r ||Z + X||^2 = (1 - r)^2 > 0"
+  },
+  "suite_4_tfim_n2_z2_selection_and_witness": {
+    "X1_0": "0 (exact)",
+    "Y1_0": "0 (exact)",
+    "Z1_0_norm2": "8/25",
+    "R_Z2_even": "288/625",
+    "R_X2_odd": "16/25",
+    "R_Y2_odd": "16/25",
+    "bound_even_16_amax2": "64/25",
+    "bound_odd_4_var": "32/25"
+  },
+  "suite_5_bogoliubov_dilution_and_l1_unitarity": {
+    "l1_sum": "7/10",
+    "l2_sum": "1/4",
+    "amax": "2/5",
+    "max_2mode_diff": "7/5",
+    "bound_4_amax": "8/5"
+  }
+}

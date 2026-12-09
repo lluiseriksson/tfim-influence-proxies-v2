@@ -1,0 +1,10 @@
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.olean
+__pycache__/
+.pytest_cache/
+*.pyc
+lean/audit_axioms.log

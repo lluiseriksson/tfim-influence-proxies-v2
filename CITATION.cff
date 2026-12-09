@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+title: "Operational Influence Proxies in the Transverse-Field Ising Chain: Exact Covariance Reduction, One-Octave Identifiability Limits, and Z_2-Resolved Davies omega = 0 Witness Envelopes"
+message: "If you use this manuscript, Lean 4 formalization, or verification suite, please cite it using these metadata."
+type: software
+authors:
+  - family-names: Eriksson
+    given-names: Lluis
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: editor@airr.science
+version: "v1.0.0"
+date-released: "2026-12-09"
+license: MIT
+repository-code: "https://github.com/lluiseriksson/tfim-influence-proxies-v2"
+url: "https://airr.science/papers/ARR-2026-483TABVBKH939V3Q/"
