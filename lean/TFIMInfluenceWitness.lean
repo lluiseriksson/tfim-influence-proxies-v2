@@ -2326,4 +2326,123 @@ theorem tfim_n2_z_coupling_exact_witness_values :
     (16 : RatQ) * RatQ.inv 25 ≤ (32 : RatQ) * RatQ.inv 25 := by
   decide
 
+/-- Theorem 35: Exact open-chain BdG paramagnetic standing-wave normalization bound:
+    for every `N ≥ 2`, `h ≥ J > 0`, and `ε > 0`, `(2N + 1)/4 + (h² - J²)/(4 ε²) > N/2`,
+    hence `C_q² = ((2N + 1)/4 + (h² - J²)/(4 ε²))⁻¹ < 2/N`. -/
+theorem bdg_paramagnetic_norm_bound (N : Nat) (hN : 2 ≤ N) (J h eps : RatQ)
+    (hJ : 0 < J) (hhJ : J ≤ h) (heps : 0 < eps) :
+    let nQ : RatQ := RatQ.ofInt (N : Int)
+    let denom : RatQ := ((2 : RatQ) * nQ + 1) * RatQ.inv 4 +
+                        (h * h - J * J) * RatQ.inv ((4 : RatQ) * (eps * eps))
+    nQ * RatQ.inv 2 < denom ∧ RatQ.inv denom < (2 : RatQ) * RatQ.inv nQ := by
+  let nQ : RatQ := RatQ.ofInt (N : Int)
+  let term1 : RatQ := ((2 : RatQ) * nQ + 1) * RatQ.inv 4
+  let term2 : RatQ := (h * h - J * J) * RatQ.inv ((4 : RatQ) * (eps * eps))
+  let denom : RatQ := term1 + term2
+  have hn_pos : (0 : RatQ) < nQ := by
+    refine ⟨?_, ?_⟩
+    · change (0 : Int) * 1 ≤ (N : Int) * 1; omega
+    · intro heq; have hq := Quotient.exact heq; change (0 : Int) * 1 = (N : Int) * 1 at hq; omega
+  have h1_eq : term1 = nQ * RatQ.inv 2 + RatQ.inv 4 := by
+    unfold term1
+    rw [RatQ.add_mul, RatQ.one_mul, RatQ.mul_comm (2 : RatQ) nQ, RatQ.mul_assoc]
+    have h24 : (2 : RatQ) * RatQ.inv 4 = RatQ.inv 2 := by decide
+    rw [h24]
+  have hsq_nn : 0 ≤ h * h - J * J := by
+    have hh_nn : 0 ≤ h := RatQ.le_trans hJ.1 hhJ
+    have hsq : J * J ≤ h * h :=
+      RatQ.le_trans (RatQ.mul_le_mul_of_nonneg_left hhJ hJ.1)
+                    (RatQ.mul_le_mul_of_nonneg_right hhJ hh_nn)
+    have := RatQ.add_le_add hsq (RatQ.le_refl (-(J * J)))
+    rwa [RatQ.add_neg_cancel] at this
+  have h4e2_pos : 0 < (4 : RatQ) * (eps * eps) :=
+    RatQ.mul_pos (by decide) (RatQ.mul_pos heps heps)
+  have ht2_nn : 0 ≤ term2 := RatQ.mul_nonneg hsq_nn (RatQ.inv_pos h4e2_pos).1
+  have hlt_denom : nQ * RatQ.inv 2 < denom := by
+    have hq_pos : (0 : RatQ) < RatQ.inv 4 := by decide
+    have hsum_pos : 0 < RatQ.inv 4 + term2 := by
+      have hle := RatQ.add_le_add hq_pos.1 ht2_nn; rw [RatQ.zero_add] at hle
+      refine ⟨hle, ?_⟩
+      intro hz
+      have : RatQ.inv 4 ≤ 0 := by
+        have := RatQ.add_le_add (RatQ.le_refl (RatQ.inv 4)) ht2_nn
+        rwa [RatQ.add_zero, ← hz] at this
+      exact hq_pos.2 (RatQ.le_antisymm hq_pos.1 this)
+    have hden_eq : denom = nQ * RatQ.inv 2 + (RatQ.inv 4 + term2) := by
+      unfold denom; rw [h1_eq, RatQ.add_assoc]
+    rw [hden_eq]
+    refine ⟨?_, ?_⟩
+    · have := RatQ.add_le_add (RatQ.le_refl (nQ * RatQ.inv 2)) hsum_pos.1
+      rwa [RatQ.add_zero] at this
+    · intro heq
+      have := congrArg (· + -(nQ * RatQ.inv 2)) heq
+      rw [RatQ.add_neg_cancel, RatQ.add_comm (nQ * RatQ.inv 2), RatQ.add_assoc,
+          RatQ.add_neg_cancel, RatQ.add_zero] at this
+      exact hsum_pos.2 this
+  have hhalfn_pos : 0 < nQ * RatQ.inv 2 := RatQ.mul_pos hn_pos (by decide)
+  have hdenom_pos : 0 < denom :=
+    ⟨RatQ.le_trans hhalfn_pos.1 hlt_denom.1, fun hz =>
+      hlt_denom.2 (RatQ.le_antisymm hlt_denom.1 (hz ▸ hhalfn_pos.1))⟩
+  have hinv_eq : RatQ.inv (nQ * RatQ.inv 2) = (2 : RatQ) * RatQ.inv nQ := by
+    have hprod : (nQ * RatQ.inv 2) * ((2 : RatQ) * RatQ.inv nQ) = 1 := by
+      calc (nQ * RatQ.inv 2) * ((2 : RatQ) * RatQ.inv nQ)
+          = (nQ * RatQ.inv nQ) * (RatQ.inv 2 * 2) := by ac_rfl
+        _ = 1 * 1 := by rw [RatQ.mul_inv_cancel (Ne.symm hn_pos.2), RatQ.inv_mul_cancel (by decide)]
+        _ = 1 := RatQ.one_mul 1
+    have := congrArg (RatQ.inv (nQ * RatQ.inv 2) * ·) hprod
+    rw [← RatQ.mul_assoc, RatQ.inv_mul_cancel (Ne.symm hhalfn_pos.2), RatQ.one_mul, RatQ.mul_one] at this
+    exact this.symm
+  have hinv_lt : RatQ.inv denom < (2 : RatQ) * RatQ.inv nQ := by
+    rw [← hinv_eq]
+    have hprod_pos : 0 < RatQ.inv denom * RatQ.inv (nQ * RatQ.inv 2) :=
+      RatQ.mul_pos (RatQ.inv_pos hdenom_pos) (RatQ.inv_pos hhalfn_pos)
+    have hstep := RatQ.mul_le_mul_of_nonneg_left hlt_denom.1 hprod_pos.1
+    have hL : (RatQ.inv denom * RatQ.inv (nQ * RatQ.inv 2)) * (nQ * RatQ.inv 2) = RatQ.inv denom := by
+      rw [RatQ.mul_assoc, RatQ.inv_mul_cancel (Ne.symm hhalfn_pos.2), RatQ.mul_one]
+    have hR : (RatQ.inv denom * RatQ.inv (nQ * RatQ.inv 2)) * denom = RatQ.inv (nQ * RatQ.inv 2) := by
+      calc (RatQ.inv denom * RatQ.inv (nQ * RatQ.inv 2)) * denom
+          = (RatQ.inv denom * denom) * RatQ.inv (nQ * RatQ.inv 2) := by ac_rfl
+        _ = RatQ.inv (nQ * RatQ.inv 2) := by rw [RatQ.inv_mul_cancel (Ne.symm hdenom_pos.2), RatQ.one_mul]
+    rw [hL, hR] at hstep
+    refine ⟨hstep, ?_⟩
+    intro heq
+    have := congrArg (fun x => (nQ * RatQ.inv 2) * (x * denom)) heq
+    have h1 : (nQ * RatQ.inv 2) * (RatQ.inv denom * denom) = nQ * RatQ.inv 2 := by
+      rw [RatQ.inv_mul_cancel (Ne.symm hdenom_pos.2), RatQ.mul_one]
+    have h2 : (nQ * RatQ.inv 2) * (RatQ.inv (nQ * RatQ.inv 2) * denom) = denom := by
+      rw [← RatQ.mul_assoc, RatQ.mul_inv_cancel (Ne.symm hhalfn_pos.2), RatQ.one_mul]
+    rw [h1, h2] at this
+    exact hlt_denom.2 this
+  exact ⟨hlt_denom, hinv_lt⟩
+
+/-- Theorem 36: Exact general-`L` Pauli-block Cauchy-Schwarz lifting bound:
+    for any linear combination `O = ∑_{a=1}^m c_a P_a` with per-string commutator norms `r_a`
+    obeying `r_a² ≤ B`, `(∑_a c_a r_a)² ≤ (m · B) · (∑_a c_a²)`. -/
+theorem general_L_pauli_block_cauchy_schwarz_bound {m : Nat} (c r : Fin m → RatQ) (B : RatQ)
+    (hB : ∀ a, r a * r a ≤ B) :
+    RatQ.finSum (fun a => c a * r a) * RatQ.finSum (fun a => c a * r a) ≤
+    (RatQ.ofInt (m : Int) * B) * RatQ.finSum (fun a => c a * c a) := by
+  have hcs := RatQ.cauchy_schwarz_fin c r
+  have hsumB : RatQ.finSum (fun a => r a * r a) ≤ RatQ.ofInt (m : Int) * B := by
+    have hconst : ∀ k : Nat, RatQ.finSum (fun _ : Fin k => B) = RatQ.ofInt (k : Int) * B := by
+      intro k
+      induction k with
+      | zero =>
+        change (0 : RatQ) = (0 : RatQ) * B
+        exact (RatQ.zero_mul B).symm
+      | succ k ih =>
+        simp only [RatQ.finSum]
+        rw [ih]
+        have hk1 : RatQ.ofInt ((k + 1 : Nat) : Int) = RatQ.ofInt (k : Int) + 1 := by
+          apply Quotient.sound
+          change ((k + 1 : Nat) : Int) * (1 * 1) = ((k : Int) * 1 + 1 * 1) * 1
+          omega
+        rw [hk1, RatQ.add_mul, RatQ.one_mul]
+    rw [← hconst m]
+    exact RatQ.finSum_le_finSum hB
+  have hc_nn : 0 ≤ RatQ.finSum (fun a => c a * c a) := RatQ.finSum_nonneg (fun a => RatQ.sq_nonneg _)
+  have hstep := RatQ.mul_le_mul_of_nonneg_left hsumB hc_nn
+  rw [RatQ.mul_comm (RatQ.finSum (fun a => c a * c a)) (RatQ.ofInt (m : Int) * B)] at hstep
+  exact RatQ.le_trans hcs hstep
+
 end TFIMInfluenceWitness

@@ -545,9 +545,9 @@ def apply_pauli_on_block(N: int, idxs: np.ndarray, ops_spec: list[tuple[int, str
 
 def bogoliubov_alphas_open_tfim(N: int, J: float, h: float, j0_idx: int) -> dict:
     """Compute exact open-chain Bogoliubov amplitudes alpha_q(j0) = phi_{q,j0} * psi_{q,j0} via N x N SVD!
-    Recall H = i h sum w_{2j-1} w_{2j} + i J sum w_{2j} w_{2j+1}.
+    Recall H = i h sum w_{2j-1} w_{2j} + i J sum w_{2j} w_{2j+1} = -sum_{j,l} B_{j,l} (-i w_{2j-1} w_{2l}).
     The N x N coupling matrix B between odd Majoranas (w_{2j-1}) and even Majoranas (w_{2j}) has:
-      B[j, j] = h, B[j+1, j] = J (so B^T: B[j, j]=h, B[j, j-1]=J).
+      B[j, j] = h, B[j+1, j] = -J (so H = -sum_q eps_q (-i a_q b_q)).
     SVD: B = Phi Sigma Psi^T gives exact single-particle energies eps_q = Sigma_q and
     exact mode vectors Phi[:, q], Psi[:, q], so alpha_q(j0) = Phi[j0, q] * Psi[j0, q]!
     """
@@ -555,7 +555,7 @@ def bogoliubov_alphas_open_tfim(N: int, J: float, h: float, j0_idx: int) -> dict
     for j in range(N):
         B[j, j] = h
     for j in range(N - 1):
-        B[j + 1, j] = J
+        B[j + 1, j] = -J
     U, s_vals, Vt = np.linalg.svd(B)
     # Check signs: U[j0, q] * Vt[q, j0]
     alphas = U[j0_idx, :] * Vt[:, j0_idx]
@@ -760,9 +760,9 @@ def make_figures(tfim_data: dict, power_data: dict, davies_data: dict) -> None:
     ax1.axhline(0.80, color="gray", ls="--", lw=0.9, alpha=0.7)
     ax1.set_xlabel(r"Injected floor SNR $D_0 / \sigma$")
     ax1.set_ylabel("Floor-model selection rate (60 reps)")
-    ax1.set_ylim(-0.04, 1.06)
+    ax1.set_ylim(-0.04, 1.08)
     ax1.set_title("(a) Synthetic Floor-Injection Power (BIC vs. AICc)")
-    ax1.legend(frameon=False, loc="center right", fontsize=7.6)
+    ax1.legend(frameon=True, facecolor="white", framealpha=0.92, edgecolor="none", loc="upper left", bbox_to_anchor=(0.30, 0.56), fontsize=7.3)
     ax1.grid(True, ls=":", alpha=0.45)
 
     cc = power_data["curvature_law_check"]
@@ -773,11 +773,14 @@ def make_figures(tfim_data: dict, power_data: dict, davies_data: dict) -> None:
     ax2.loglog(xs, y_num, "o", color="#1f4e79", ms=6.0, label=r"Exact WLS noiseless $\Delta\chi^2$")
     ax2.axhline(math.log(5.0), color="#2a7f62", ls=":", lw=1.2, label=r"BIC threshold $\ln 5 \approx 1.61$")
     ax2.axhline(20.0, color="#7b2cbf", ls="-.", lw=1.2, label=r"AICc threshold $\Delta_{\mathrm{AICc}}^{\mathrm{pen}}(5) = 20$")
+    ax2.set_xticks([0.2, 0.4, 0.6, 0.8, 1.0, 1.2])
+    ax2.set_xticklabels(["0.2", "0.4", "0.6", "0.8", "1.0", "1.2"])
+    ax2.xaxis.set_minor_formatter(plt.NullFormatter())
     ax2.set_xlabel(r"Dimensionless decay span $a_0 \Delta$")
     ax2.set_ylabel(r"Noiseless $\Delta\chi^2$ ($D_0/\sigma = 20,\, p = 1/2$)")
     ax2.set_title(r"(b) Exact $(a_0\Delta)^4$ Curvature-Span Scaling Law")
-    ax2.legend(frameon=False, loc="lower right", fontsize=7.8)
-    ax2.grid(True, which="both", ls=":", alpha=0.45)
+    ax2.legend(frameon=True, facecolor="white", framealpha=0.92, edgecolor="none", loc="lower right", fontsize=7.5)
+    ax2.grid(True, which="major", ls=":", alpha=0.45)
 
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig2_identifiability_power_and_curvature.pdf", bbox_inches="tight")
@@ -799,10 +802,11 @@ def make_figures(tfim_data: dict, power_data: dict, davies_data: dict) -> None:
         if beta == 1.0:
             ax1.plot(eps_w, y_inf, ":^", color=col, lw=1.4, ms=5.0, label=r"$L=1\,\kappa_{\inf}$ ($\beta=1.0$, $Z_k$)")
     ax1.set_xticks(eps_w)
+    ax1.set_ylim(0.0, 9.6)
     ax1.set_xlabel(r"Separation $\epsilon = k - j_0$ ($j_0 = 5$, 0-indexed)")
     ax1.set_ylabel(r"Witness bound $\kappa^{(0)}(\epsilon) \times 10^{3}$")
     ax1.set_title(r"(a) Regenerated $N=10$ Declared Benchmark ($\gamma(0)=0.1$)")
-    ax1.legend(frameon=False, ncol=2, fontsize=7.0, loc="upper right")
+    ax1.legend(frameon=True, facecolor="white", framealpha=0.92, edgecolor="none", ncol=2, fontsize=6.9, loc="upper right")
     ax1.grid(True, ls=":", alpha=0.45)
 
     n_sc = davies_data["N_scaling_ED_and_BdG"]
@@ -823,11 +827,14 @@ def make_figures(tfim_data: dict, power_data: dict, davies_data: dict) -> None:
     ax2.loglog(Ns_bdg, ub_even, "--", color="#b83b2a", lw=1.4, label=r"Thm. 4.3 even UB $\frac{\gamma(0)}{2}\cdot 16\alpha_{\max}^2 \sim N^{-2}$")
     ax2.loglog(Ns_ed, k_even_b0, "^-", color="#b83b2a", ms=5.5, lw=1.6, label=r"ED $\kappa_{\inf}$ ($Z_k$, $\beta=0$)")
     ax2.loglog(Ns_ed, k_even_b1, "v:", color="#d97a6c", ms=5.0, lw=1.3, label=r"ED $\kappa_{\inf}$ ($Z_k$, $\beta=1$)")
+    ax2.set_xticks([4, 6, 8, 10, 16, 24, 40, 80])
+    ax2.set_xticklabels(["4", "6", "8", "10", "16", "24", "40", "80"])
+    ax2.xaxis.set_minor_formatter(plt.NullFormatter())
     ax2.set_xlabel(r"Chain length $N$")
     ax2.set_ylabel(r"Witness rate $\kappa^{(0)}(\epsilon=1; N)$")
     ax2.set_title(r"(b) Parity-Split Thermodynamic Dilution ($N^{-1}$ vs. $N^{-2}$)")
-    ax2.legend(frameon=False, fontsize=6.9, loc="lower left")
-    ax2.grid(True, which="both", ls=":", alpha=0.45)
+    ax2.legend(frameon=True, facecolor="white", framealpha=0.92, edgecolor="none", fontsize=6.7, loc="lower left")
+    ax2.grid(True, which="major", ls=":", alpha=0.45)
 
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig3_davies_witness_and_n_scaling.pdf", bbox_inches="tight")

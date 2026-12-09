@@ -2,7 +2,7 @@
 
 - **Lean 4.36.0 (`lean/TFIMInfluenceWitness.lean`, `lean/AuditAxioms.lean`):**
   - Standalone zero-Mathlib build with `lean -DwarningAsError=true`.
-  - **34/34 audited theorems** pass with `0 sorry`, `0 warnings`, `0 native_decide`.
+  - **36/36 audited theorems** pass with `0 sorry`, `0 warnings`, `0 native_decide`.
   - Axiom footprint strictly within `[propext, Quot.sound]`.
 - **AST Zero-Float Exact Python/SymPy Suite (`src/`, `tests/`):**
   - `python src/ast_zero_float_audit.py`: **PASS** (0 float literals, 0 float calls, 0 numerical library imports across 3 files).

@@ -44,10 +44,12 @@ open TFIMInfluenceWitness
 #print axioms max_rayleigh_does_not_imply_gronwall_witness
 #print axioms non_invariant_subspace_breaks_gronwall_witness
 
--- Group E: Section 4.4-4.5 — Bogoliubov-fermion N-scaling & parity-split dilution bounds (6)
+-- Group E: Section 4.4-4.5 — Bogoliubov-fermion N-scaling & parity-split dilution bounds (8)
 #print axioms bogoliubov_l1_sum_rule
 #print axioms bogoliubov_l2_le_linf_bound
 #print axioms even_sector_two_mode_commutator_bound
 #print axioms infinite_temp_universal_commutator_bound
 #print axioms l1_block_unitary_extremal_bound
 #print axioms tfim_n2_z_coupling_exact_witness_values
+#print axioms bdg_paramagnetic_norm_bound
+#print axioms general_L_pauli_block_cauchy_schwarz_bound

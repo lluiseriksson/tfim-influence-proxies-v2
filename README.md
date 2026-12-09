@@ -9,7 +9,7 @@
 This repository contains the complete, self-contained, formally verified Version 2 upgrade of **ARR-2026-483TABVBKH939V3Q**:
 
 1. **Standalone Zero-Mathlib Lean 4.36.0 Formalization (`lean/TFIMInfluenceWitness.lean`, `lean/AuditAxioms.lean`):**
-   - 34 machine-checked theorems over exact rationals (`RatQ`) and Gaussian-rational complex matrices $M_d(\mathbb{Q}[i])$.
+   - 36 machine-checked theorems over exact rationals (`RatQ`) and Gaussian-rational complex matrices $M_d(\mathbb{Q}[i])$.
    - Builds with `-DwarningAsError=true`, `0 sorry`, `0 warnings`, `0 native_decide`, and axioms strictly within `[propext, Quot.sound]`.
 2. **AST Zero-Float Exact Python/SymPy Suite (`src/ast_zero_float_audit.py`, `src/exact_verify.py`, `tests/test_tfim_influence_witness.py`):**
    - 5 exact verification suites (`fractions.Fraction` + `sympy.Rational`) with strict AST zero-float audit and `7/7 pytest -W error`.
@@ -27,7 +27,7 @@ This repository contains the complete, self-contained, formally verified Version
 ## Quick Verification
 
 ```bash
-# 1. Lean 4.36.0 build + 34-theorem axiom audit
+# 1. Lean 4.36.0 build + 36-theorem axiom audit
 cd lean
 lean -DwarningAsError=true -o TFIMInfluenceWitness.olean TFIMInfluenceWitness.lean
 LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean

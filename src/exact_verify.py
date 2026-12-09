@@ -306,8 +306,35 @@ def verify_suite_4_tfim_n2_z2_selection_and_witness() -> dict:
     assert G == sp.eye(3)
     assert K == sp.diag(sp.Rational(16, 25), sp.Rational(16, 25), sp.Rational(288, 625))
 
-    # Check Bogoliubov amplitudes alpha_1 = alpha_2 = 2/5 and both parity-split upper bounds
-    alpha = [sp.Rational(2, 5), sp.Rational(2, 5)]
+    # Check Bogoliubov amplitudes alpha_1 = alpha_2 = 2/5 and exact B = [[2,0],[-3,2]] SVD diagonalization of H!
+    # For N=2, J=3, h=2: B = [[h, 0], [-J, h]] = [[2, 0], [-3, 2]] has singular values eps_1 = 4, eps_2 = 1!
+    # Wait: B^T B = [[13, -6], [-6, 4]], trace = 17, det = 16 => eigenvalues 16 and 1 => singular values eps_1 = 4, eps_2 = 1!
+    # Exact orthogonal SVD matrices:
+    # Phi = (1/sqrt(5)) * [[1, 2], [-2, 1]], Psi = (1/sqrt(5)) * [[2, 1], [-1, 2]]!
+    # Check: Phi * diag(4, 1) * Psi^T = (1/5)*[[1,2],[-2,1]]*[[8,4],[-1,2]] = (1/5)*[[6,8],[-17,-6]]? Wait check signs:
+    # B = [[2,0],[-3,2]]: B * [2,-1]^T = [4, -8]^T = 4*[1,-2]^T (norm 4*sqrt(5))!
+    # B * [1, 2]^T = [2, 1]^T = 1*[2, 1]^T (norm sqrt(5))!
+    # So Phi = (1/sqrt(5))*[[1, 2], [-2, 1]], Psi = (1/sqrt(5))*[[2, 1], [-1, 2]] gives Phi*diag(4,1)*Psi^T = B EXACTLY!
+    s5 = sp.sqrt(5)
+    B2 = sp.Matrix([[2, 0], [-3, 2]])
+    Phi2 = sp.Matrix([[1, 2], [-2, 1]]) / s5
+    Psi2 = sp.Matrix([[2, 1], [-1, 2]]) / s5
+    assert sp.simplify(Phi2.T * Phi2 - sp.eye(2)) == sp.zeros(2)
+    assert sp.simplify(Psi2.T * Psi2 - sp.eye(2)) == sp.zeros(2)
+    assert sp.simplify(Phi2 * sp.diag(4, 1) * Psi2.T - B2) == sp.zeros(2)
+    # Build exact rotated Majoranas a_q = sum_j Phi_{j,q} w_{2j-1}, b_q = sum_l Psi_{l,q} w_{2l}
+    ws2 = [X1, Y1, Z1 * X2, Z1 * Y2]
+    a_ops = [Phi2[0, q] * ws2[0] + Phi2[1, q] * ws2[2] for q in range(2)]
+    b_ops = [Psi2[0, q] * ws2[1] + Psi2[1, q] * ws2[3] for q in range(2)]
+    H_bdg = sp.simplify(-4 * (-I_UNIT * a_ops[0] * b_ops[0]) - 1 * (-I_UNIT * a_ops[1] * b_ops[1]))
+    assert H_bdg == H
+    # Verify exact Z1(0) = sum_q Phi_{0,q} Psi_{0,q} (-i a_q b_q) with alpha_1 = alpha_2 = 2/5!
+    alpha = [sp.simplify(Phi2[0, q] * Psi2[0, q]) for q in range(2)]
+    assert alpha == [sp.Rational(2, 5), sp.Rational(2, 5)]
+    Z1_0_bdg = sp.simplify(
+        alpha[0] * (-I_UNIT * a_ops[0] * b_ops[0]) + alpha[1] * (-I_UNIT * a_ops[1] * b_ops[1])
+    )
+    assert Z1_0_bdg == Z1_0
     amax = max(alpha)
     assert sum(abs(a) for a in alpha) == sp.Rational(4, 5) <= 1
     assert sum(a**2 for a in alpha) == z1_0_norm2 <= amax
