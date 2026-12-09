@@ -737,7 +737,7 @@ def make_figures(tfim_data: dict, power_data: dict, davies_data: dict) -> None:
     ax2.set_xlabel(r"Separation $\epsilon = S - 1$")
     ax2.set_ylabel(r"$D_{\mathrm{tr}}^{\max}(\epsilon)$")
     ax2.set_title(r"(b) Exact $N=24$ Boundary Amplitude Damping ($k=1$)")
-    ax2.legend(frameon=False, loc="lower left")
+    ax2.legend(frameon=True, facecolor="white", framealpha=0.92, edgecolor="none", loc="center right")
     ax2.grid(True, which="major", ls=":", alpha=0.45)
 
     fig.tight_layout()
@@ -821,7 +821,7 @@ def make_figures(tfim_data: dict, power_data: dict, davies_data: dict) -> None:
     ub_odd = [0.05 * r["bound_odd_4_l2"] for r in bdg_all]
     ub_even = [0.05 * r["bound_even_16_amax2"] for r in bdg_all]
 
-    ax2.loglog(Ns_bdg, ub_odd, "--", color="#1f4e79", lw=1.4, label=r"Thm. 4.3 odd UB $\frac{\gamma(0)}{2}\cdot 4\|Z_{j_0}(0)\|_2^2 \sim N^{-1}$")
+    ax2.loglog(Ns_bdg, ub_odd, "--", color="#1f4e79", lw=1.4, label=r"Thm. 4.3 odd UB $\frac{\gamma(0)}{2}\cdot 4\|Z_{j_0}(0)\|_{2,I/2^N}^2 \sim N^{-1}$")
     ax2.loglog(Ns_ed, k_odd_b0, "o-", color="#1f4e79", ms=5.5, lw=1.6, label=r"ED $\kappa_{\mathrm{opt}}$ ($X_k,Y_k$, $\beta=0$)")
     ax2.loglog(Ns_ed, k_odd_b1, "s:", color="#5b8db8", ms=5.0, lw=1.3, label=r"ED $\kappa_{\mathrm{opt}}$ ($X_k,Y_k$, $\beta=1$)")
     ax2.loglog(Ns_bdg, ub_even, "--", color="#b83b2a", lw=1.4, label=r"Thm. 4.3 even UB $\frac{\gamma(0)}{2}\cdot 16\alpha_{\max}^2 \sim N^{-2}$")
